@@ -93,6 +93,13 @@ def year_returns(m: pd.Series) -> pd.Series:
     return (1 + m).groupby(m.index.year).prod() - 1
 
 
+def split_blend_equally():
+    """Reset the blend sliders to equal whole percentages adding up to 100."""
+    parts = st.session_state.get("blend_parts", [])
+    for i, c in enumerate(parts):
+        st.session_state[f"blend_w_{c}"] = 100 // len(parts) + (i < 100 % len(parts))
+
+
 # ------------------------------------------------------------------ sidebar: statements
 settings = store.load_settings()
 st.sidebar.title("Portfolio analysis")
@@ -214,32 +221,48 @@ src_label = st.sidebar.radio("Index data", ["Auto (TRI, else index fund)", "TRI 
                                             "Both side by side"], index=0,
                              help="TRI = total return index downloaded from niftyindices.com. "
                                   "Index fund = a direct-plan index fund's NAV (≈ TRI minus expenses).")
-blend = st.sidebar.text_input("Blend (optional)", placeholder="Nifty 500=0.65, Liquid (cash)=0.35",
-                              help="Weights of listed benchmarks, rebalanced daily. Follows the Index data choice; "
-                                   "with TRI, components without a TRI (Gold, Liquid, Nasdaq) use their fund.")
-custom = st.sidebar.text_input("Any fund by AMFI code (optional)", placeholder="e.g. 122639")
-names = []
-for b in bsel:
-    if src_label.startswith("Both") and b in TRI_NAMES:
-        names += [f"{b} [TRI]", f"{b} [Fund]"]
-    elif src_label == "TRI only" and b in TRI_NAMES:
-        names.append(f"{b} [TRI]")
-    elif src_label == "Index fund only":
-        names.append(f"{b} [Fund]")
-    else:
-        names.append(b)
-if blend.strip():
-    bl = "blend:" + ",".join(x.strip() for x in blend.replace(" =", "=").split(","))
-    if src_label.startswith("Both"):
-        names += [f"{bl} [TRI]", f"{bl} [Fund]"]
-    elif src_label == "TRI only":
-        names.append(f"{bl} [TRI]")
-    elif src_label == "Index fund only":
-        names.append(f"{bl} [Fund]")
-    else:
-        names.append(bl)
-if custom.strip():
-    names.append(f"amfi:{custom.strip()}")
+custom = st.sidebar.text_input("Any fund by AMFI code (optional)", placeholder="e.g. 122639").strip()
+blend_options = list(BENCHMARKS) + ([f"amfi:{custom}"] if custom.isdigit() else [])
+st.session_state["blend_parts"] = [c for c in st.session_state.get("blend_parts", []) if c in blend_options]
+parts = st.sidebar.multiselect(
+    "Blend (optional)", blend_options, key="blend_parts", on_change=split_blend_equally,
+    format_func=lambda c: c.replace("amfi:", "AMFI "), placeholder="Choose two or more",
+    help="A custom mix of benchmarks, rebalanced daily. A fund entered by AMFI code above can be part of it. "
+         "Follows the Index data choice; with TRI, components without a TRI (Gold, Liquid, Nasdaq) use their fund.")
+blend = ""
+if len(parts) == 1:
+    st.sidebar.caption("Add at least one more to make a blend.")
+elif parts:
+    with st.sidebar.container(border=True):
+        weights = {c: st.slider(c.replace("amfi:", "AMFI ") + " weight", 0, 100, key=f"blend_w_{c}", format="%d%%")
+                   for c in parts}
+        total = sum(weights.values())
+        if not total:
+            st.warning("Give at least one component a weight.")
+        else:
+            blend = "blend:" + ",".join(f"{c}={round(w / total, 4)}" for c, w in weights.items() if w)
+            if total != 100:
+                st.caption(f"Sliders add up to {total}%, so they are scaled to 100%: "
+                           + ", ".join(f"{c.replace('amfi:', 'AMFI ')} {w / total:.0%}" for c, w in weights.items()))
+        st.button("Split equally", on_click=split_blend_equally, width="stretch")
+
+
+def with_source(name: str, has_tri: bool) -> list[str]:
+    """Benchmark name(s) to analyse for the chosen index data source."""
+    if has_tri and src_label.startswith("Both"):
+        return [f"{name} [TRI]", f"{name} [Fund]"]
+    if has_tri and src_label == "TRI only":
+        return [f"{name} [TRI]"]
+    if src_label == "Index fund only":
+        return [f"{name} [Fund]"]
+    return [name]
+
+
+names = [n for b in bsel for n in with_source(b, b in TRI_NAMES)]
+if blend:
+    names += with_source(blend, True)
+if custom:
+    names.append(f"amfi:{custom}")
 
 with st.sidebar.expander("Import an index TRI CSV (optional)"):
     st.caption("If the automatic niftyindices.com download fails: download the Total Return Index "

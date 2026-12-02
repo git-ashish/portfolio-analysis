@@ -110,7 +110,8 @@ If mfapi.in is unreachable, `tools/seed_nav_cache.py` can fill the NAV cache fro
 | Gold | HDFC Gold ETF FoF (119132) | 2013 | – |
 | Liquid (cash) | Bandhan Liquid Fund (118364) | 2013 | – |
 
-* **Blends:** enter weights such as `Nifty 500=0.65, Liquid (cash)=0.35`. Blends are rebalanced daily and follow
+* **Blends:** pick two or more benchmarks under *Blend* and set each weight with its slider (totals other
+  than 100% are scaled to 100%). Blends are rebalanced daily and follow
   the data source choice (with *Both side by side* you get a TRI blend and an index-fund blend). With TRI, components
   that have no TRI (Gold, Liquid, Nasdaq) use their fund.
 * **Any fund:** enter its AMFI code.
