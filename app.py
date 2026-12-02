@@ -56,6 +56,38 @@ def run_analysis(stmt_key, alias_key, offline, nonce, sel, compare, start, end, 
                    compare_with=list(compare))
 
 
+BENCH_HELP = {
+    "Benchmark": "Index, blend or portfolio you are compared against.",
+    "Data": "Price series used for the benchmark. An index-fund proxy includes the fund's costs and tracking "
+            "gap; TRI is the total-return index (dividends reinvested, no costs).",
+    "Compared from": "Start of the period compared. It can differ by row, so check it before comparing rows.",
+    "Your CAGR (TWR)": "Your annualised time-weighted return over this row's months. Removes the effect of when "
+                       "and how much you invested.",
+    "Benchmark CAGR": "The benchmark's annualised return over the same months.",
+    "Excess p.a.": "Your CAGR minus benchmark CAGR. Positive means you did better per year.",
+    "Your XIRR": "Your annualised money-weighted return: reflects the timing and size of your purchases and "
+                 "withdrawals.",
+    "Same ₹ in benchmark — XIRR": "XIRR if each of your purchases and withdrawals had gone into the benchmark "
+                                  "on the same dates. Compare with Your XIRR.",
+    "Your value": "Your latest value.",
+    "Same ₹ in benchmark — value": "Latest value had the same cash flows gone into the benchmark.",
+    "Beta": "Sensitivity to the benchmark's monthly moves. 1 = moves as much; 0.7 = typically about 0.7% when "
+            "it moves 1%; above 1 = amplifies it.",
+    "Correlation": "How consistently your monthly returns move with the benchmark's, from -1 to +1. Near 1 = "
+                   "in lockstep. Says nothing about the size of moves.",
+    "Tracking error": "How much your monthly return gap to the benchmark varies, annualised. Low = index-like; "
+                      "high = very different. Does not say whether you are ahead.",
+    "Info ratio": "Excess p.a. divided by tracking error: reward for straying from the benchmark. Negative = "
+                  "straying cost you; above about 0.5 is generally good.",
+    "Up capture": "Your average return in months the benchmark rose, as a share of its average. Above 100% = "
+                  "you gained more than it.",
+    "Down capture": "Your average return in months the benchmark fell, as a share of its average. Below 100% = "
+                    "you lost less than it; negative = you gained.",
+    "Months beaten": "Months your return was higher than the benchmark's / months compared. Ignores the size "
+                     "of each win or loss.",
+}
+
+
 def year_returns(m: pd.Series) -> pd.Series:
     """Compounded calendar-year returns from monthly returns (PeriodIndex)."""
     return (1 + m).groupby(m.index.year).prod() - 1
@@ -64,6 +96,25 @@ def year_returns(m: pd.Series) -> pd.Series:
 # ------------------------------------------------------------------ sidebar: statements
 settings = store.load_settings()
 st.sidebar.title("Portfolio analysis")
+
+# Light / dark switcher (light by default). Streamlit can't change the theme from Python, but it honours the
+# documented `embed_options=light_theme|dark_theme` URL option, which applies this app's own light / dark
+# theme from config.toml. The choice is kept in the URL (?dark=true) and the snippet below reloads the page
+# with the matching embed option only when the two differ, which includes a first visit with neither set.
+dark = st.sidebar.toggle(":material/dark_mode: Dark mode", value=False, key="dark", bind="query-params")
+mode = "dark" if dark else "light"
+st.sidebar.html(f"""<script>
+(() => {{
+  const want = "{mode}_theme", url = new URL(window.location.href), p = url.searchParams;
+  const opts = p.getAll("embed_options");
+  if (opts.length === 1 && opts[0] === want) return;
+  p.delete("embed_options");
+  opts.filter(o => !o.endsWith("_theme")).forEach(o => p.append("embed_options", o));
+  p.append("embed_options", want);
+  if (want === "dark_theme") p.set("dark", "true"); else p.delete("dark");  // don't race the widget's URL sync
+  window.location.replace(url.toString());
+}})();
+</script>""", unsafe_allow_javascript=True)
 
 _stored = store.list_statements()
 with st.sidebar.expander("① Add / update CAS statements" if _stored else "① Upload CAS statements",
@@ -222,7 +273,6 @@ a = run_analysis(stmt_key, alias_key, offline, st.session_state.nonce, tuple(sel
 s = a.summary
 b_an = a.compare
 
-mode = "dark" if st.context.theme.type == "dark" else "light"
 active = int((a.holdings["Status"] == "Active").sum())
 st.title(a.label)
 st.caption(f"{a.start:%d %b %Y} → {a.end:%d %b %Y} · {active} active holdings · values at latest AMFI NAV")
@@ -302,9 +352,10 @@ with T["Benchmarks"]:
                          "Up capture": pct(stt.get("up_capture"), 0), "Down capture": pct(stt.get("down_capture"), 0),
                          "Months beaten": f"{stt.get('months_beaten', 0)} / {stt.get('months', 0)}"})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     column_config={c: st.column_config.Column(help=h) for c, h in BENCH_HELP.items()},
                      alt="Your returns against each benchmark over the period both have data")
         st.caption("“Same ₹ in benchmark” replays your exact purchases and withdrawals into the benchmark. "
-                   "Up/down capture: share of the benchmark's average up/down month you captured. "
+                   "Hover a column header for what it means. "
                    "A compared portfolio counts as a benchmark here, measured over the dates it holds money.")
         names_ = ["Portfolio"] + list(a.benchmarks)
         colors = viz.slot_colors(names_, mode, "Portfolio")

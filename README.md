@@ -43,6 +43,7 @@ After that it is cached and refreshed every 12 hours.
    counts as invested on the start date.
 5. **Pick benchmarks.** The options are listed below.
 6. **Reports tab:** download a PDF and an Excel file for the current selection.
+7. **Dark mode:** the toggle at the top of the sidebar switches between the light (default) and dark theme.
 
 ### Tabs
 
