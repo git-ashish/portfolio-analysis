@@ -12,3 +12,7 @@ __pycache__/
 .pytest_cache/
 .streamlit/secrets.toml
 .DS_Store
+
+# Streamlit agent skills (environment-specific symlinks; run.sh recreates them)
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
