@@ -1,0 +1,116 @@
+"""Local storage for parsed statements and settings, plus merging of several CAS files.
+
+Everything lives under a data directory (default ./data, override with PFA_DATA_DIR)
+which is git-ignored: your statements never leave your machine.
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+
+def data_dir() -> Path:
+    p = Path(os.environ.get("PFA_DATA_DIR", Path(__file__).resolve().parent.parent / "data"))
+    (p / "statements").mkdir(parents=True, exist_ok=True)
+    (p / "nav_cache").mkdir(parents=True, exist_ok=True)
+    return p
+
+
+# ---------------- statements ----------------
+def save_statement(stmt: dict[str, Any]) -> Path:
+    path = data_dir() / "statements" / f"{stmt['id']}.json"
+    path.write_text(json.dumps(stmt, indent=1))
+    return path
+
+
+def list_statements() -> list[dict[str, Any]]:
+    out = []
+    for p in sorted((data_dir() / "statements").glob("*.json")):
+        try:
+            out.append(json.loads(p.read_text()))
+        except json.JSONDecodeError:
+            continue
+    return sorted(out, key=lambda s: (s.get("period_to") or "", s.get("parsed_at") or ""))
+
+
+def delete_statement(stmt_id: str) -> None:
+    p = data_dir() / "statements" / f"{stmt_id}.json"
+    if p.exists():
+        p.unlink()
+
+
+# ---------------- settings (PAN aliases etc.) ----------------
+def load_settings() -> dict[str, Any]:
+    p = data_dir() / "settings.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    return {"pan_alias": {}, "start_date": "2017-01-01", "benchmark_amfi": "120716",
+            "benchmark_name": "Nifty 50 (UTI Nifty 50 Index Fund - Direct)", "risk_free": 0.065}
+
+
+def save_settings(s: dict[str, Any]) -> None:
+    (data_dir() / "settings.json").write_text(json.dumps(s, indent=1))
+
+
+# ---------------- merging ----------------
+def _tkey(t):
+    return (t["date"], t["type"], round(t["amount"] or 0, 2), round(t["units"] or 0, 3),
+            None if t["balance"] is None else round(t["balance"], 3))
+
+
+def merge_statements(statements: list[dict[str, Any]]) -> dict[str, Any]:
+    """Combine statements (yours, your spouse's, newer + older copies) into one holding list.
+
+    A holding is identified by (PAN, folio, ISIN). Transactions that appear in more than one
+    statement are de-duplicated; the latest statement's valuation is kept.
+    """
+    holdings: dict[tuple, dict] = {}
+    warnings: list[str] = []
+    for st in sorted(statements, key=lambda s: s.get("period_to") or ""):
+        warnings += [f"[{st.get('source_file')}] {w}" for w in st.get("warnings", [])]
+        for sc in st["schemes"]:
+            key = (sc["pan"], sc["folio"], sc["isin"] or sc["scheme"])
+            h = holdings.get(key)
+            if h is None:
+                h = {k: v for k, v in sc.items() if k != "transactions"}
+                h["transactions"], h["_seen"] = [], set()
+                h["first_period_from"] = st["period_from"]
+                h["opening_units"] = sc["open"]
+                holdings[key] = h
+            else:
+                # later statement: refresh descriptive fields and valuation
+                for k in ("scheme", "amc", "amfi", "asset_type", "close", "valuation"):
+                    if sc.get(k) is not None:
+                        h[k] = sc[k]
+                if st["period_from"] < h["first_period_from"]:
+                    h["first_period_from"], h["opening_units"] = st["period_from"], sc["open"]
+            for i, t in enumerate(sc["transactions"]):
+                k = _tkey(t)
+                if k in h["_seen"]:
+                    continue
+                h["_seen"].add(k)
+                h["transactions"].append(dict(t, _order=(st["period_to"], i)))
+    out = []
+    for h in holdings.values():
+        h.pop("_seen")
+        h["transactions"].sort(key=lambda t: (t["date"], t["_order"]))
+        for t in h["transactions"]:
+            t.pop("_order")
+        if h["opening_units"] and h["opening_units"] > 0.001:
+            # statement started mid-way: the holding existed before the earliest CAS
+            h["transactions"].insert(0, {
+                "date": h["first_period_from"], "type": "OPENING_BALANCE",
+                "description": "Opening balance (before statement period)",
+                "amount": None, "units": h["opening_units"], "nav": None, "balance": h["opening_units"]})
+            warnings.append(f"{h['scheme']} (folio {h['folio']}) had {h['opening_units']:,.3f} units "
+                            f"before {h['first_period_from']}; treated as invested on that date. "
+                            "Upload a CAS from an earlier start date for full history.")
+        units = sum(t["units"] or 0 for t in h["transactions"])
+        h["units_now"] = round(units, 3)
+        if abs(units - (h["close"] or 0)) > 0.01:
+            warnings.append(f"{h['scheme']} (folio {h['folio']}): merged transactions give "
+                            f"{units:,.3f} units vs CAS closing {h['close']:,.3f}.")
+        out.append(h)
+    return {"holdings": out, "warnings": warnings}

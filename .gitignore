@@ -1,0 +1,14 @@
+# personal data - never commit
+data/
+reports/
+*.pdf
+*.xlsx
+!docs/*.png
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.streamlit/secrets.toml
+.DS_Store

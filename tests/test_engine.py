@@ -1,0 +1,139 @@
+"""Unit tests on synthetic data (no personal statements needed): python -m pytest -q"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pfa import metrics as M  # noqa: E402
+from pfa.benchmarks import compare_stats, splice  # noqa: E402
+from pfa.engine import build_panel  # noqa: E402
+from pfa.niftyindices import parse_response  # noqa: E402
+from pfa.store import merge_statements  # noqa: E402
+
+
+class FakeNavs:
+    offline = True
+    errors = {}
+
+    def __init__(self, series):
+        self.series = series
+
+    def history(self, code):
+        return self.series.get(code, pd.Series(dtype=float))
+
+    def meta(self, code):
+        return {"scheme_category": "Equity", "fund_house": "Test AMC"}
+
+
+def _nav(start, days, daily):
+    idx = pd.date_range(start, periods=days, freq="D")
+    return pd.Series(100 * (1 + daily) ** np.arange(days), index=idx)
+
+
+def _holding(pan, folio, isin, amfi, txns, close):
+    return {"pan": pan, "folio": folio, "amc": "Test AMC", "scheme": f"Fund {isin}", "isin": isin, "amfi": amfi,
+            "asset_type": "EQUITY", "open": 0, "close": close, "close_calculated": close,
+            "valuation": {"date": None, "nav": None, "value": None, "cost": None}, "transactions": txns}
+
+
+def _stmt(sid, schemes, end="2024-12-31"):
+    return {"id": sid, "source_file": sid, "period_from": "2020-01-01", "period_to": end,
+            "warnings": [], "schemes": schemes, "pans": sorted({s["pan"] for s in schemes})}
+
+
+def _t(d, typ, amount, units, nav, bal):
+    return {"date": d, "type": typ, "description": typ, "amount": amount, "units": units, "nav": nav, "balance": bal}
+
+
+@pytest.fixture
+def setup():
+    nav_a = _nav("2024-01-01", 366, 0.001)    # +0.1% a day
+    nav_b = _nav("2024-01-01", 366, 0.0)      # flat
+    navs = FakeNavs({"1": nav_a, "2": nav_b})
+    a0 = nav_a["2024-01-01"]
+    a_mid = nav_a["2024-07-01"]
+    txa = [_t("2024-01-01", "PURCHASE", 10000, 10000 / a0, a0, 10000 / a0),
+           _t("2024-01-01", "STAMP_DUTY_TAX", 0.5, None, None, None),
+           _t("2024-07-01", "PURCHASE_SIP", 5000, 5000 / a_mid, a_mid, 10000 / a0 + 5000 / a_mid)]
+    txb = [_t("2024-03-01", "PURCHASE", 1000, 10, 100, 10)]
+    s1 = _stmt("s1", [_holding("AAAAA1111A", "F1", "INFA", "1", txa, 10000 / a0 + 5000 / a_mid)])
+    s2 = _stmt("s2", [_holding("BBBBB2222B", "F2", "INFB", "2", txb, 10)])
+    return navs, s1, s2, nav_a
+
+
+def test_merge_dedupes_overlapping_statements(setup):
+    navs, s1, s2, _ = setup
+    merged = merge_statements([s1, json.loads(json.dumps(s1)), s2])
+    assert len(merged["holdings"]) == 2
+    assert sum(len(h["transactions"]) for h in merged["holdings"]) == 4
+
+
+def test_twr_equals_fund_return_regardless_of_flows(setup):
+    navs, s1, s2, nav_a = setup
+    panel = build_panel(merge_statements([s1]), navs, end=pd.Timestamp("2024-12-31"))
+    df = M.portfolio_series(panel)
+    fund = nav_a["2024-12-31"] / nav_a["2024-01-01"] - 1
+    stamp_drag = 10000 / 10000.5 - 1
+    assert df["index"].iloc[-1] / 100 - 1 == pytest.approx((1 + fund) * (1 + stamp_drag) - 1, rel=1e-5)  # units rounded to 4dp
+    tbl = M.monthly_table(df)
+    assert tbl.loc[2024, "Year"] == pytest.approx(df["index"].iloc[-1] / 100 - 1, rel=1e-9)
+
+
+def test_start_date_treats_prior_value_as_opening(setup):
+    navs, s1, s2, nav_a = setup
+    panel = build_panel(merge_statements([s1]), navs, end=pd.Timestamp("2024-12-31"))
+    df = M.portfolio_series(panel, start="2024-10-01")
+    assert df["opening"].iloc[0] == pytest.approx(panel.value.loc["2024-09-30"].sum())
+    assert df["index"].iloc[-1] / 100 - 1 == pytest.approx(nav_a["2024-12-31"] / nav_a["2024-09-30"] - 1, rel=1e-9)
+
+
+def test_selection_by_investor(setup):
+    navs, s1, s2, _ = setup
+    panel = build_panel(merge_statements([s1, s2]), navs, {"BBBBB2222B": "Spouse"}, end=pd.Timestamp("2024-12-31"))
+    ids = list(panel.info.index[panel.info["investor"] == "Spouse"])
+    df = M.portfolio_series(panel, ids)
+    assert df["value"].iloc[-1] == pytest.approx(1000)
+    assert abs(df["index"].iloc[-1] - 100) < 1e-9
+
+
+def test_xirr_simple():
+    r = M.xirr(pd.to_datetime(["2020-01-01", "2021-01-01"]), [-100, 110])
+    assert r == pytest.approx(0.10, abs=1e-3)
+
+
+def test_benchmark_identical_to_fund(setup):
+    navs, s1, s2, nav_a = setup
+    panel = build_panel(merge_statements([s1]), navs, end=pd.Timestamp("2024-12-31"))
+    df = M.portfolio_series(panel)
+    b = M.benchmark(df, nav_a)
+    assert b["shadow_xirr"] == pytest.approx(b["port_xirr"], abs=2e-3)
+    st = compare_stats(b["port_m"], b["bench_m"])
+    assert st["beta"] is None or st["correlation"] > 0.9 or np.isnan(st["correlation"])
+
+
+def test_switch_between_holdings_is_internal():
+    navs = FakeNavs({"1": _nav("2024-01-01", 60, 0.0), "2": _nav("2024-01-01", 60, 0.0)})
+    h1 = _holding("P", "F", "INF1", "1", [_t("2024-01-02", "PURCHASE", 1000, 10, 100, 10),
+                                          _t("2024-01-10", "SWITCH_OUT", -500, -5, 100, 5)], 5)
+    h2 = _holding("P", "F", "INF2", "2", [_t("2024-01-10", "SWITCH_IN", 500, 5, 100, 5)], 5)
+    panel = build_panel(merge_statements([_stmt("s", [h1, h2])]), navs, end=pd.Timestamp("2024-02-01"))
+    df = M.portfolio_series(panel)
+    assert df["inflow"].sum() == pytest.approx(1000)
+    assert df["outflow"].sum() == pytest.approx(0)
+
+
+def test_tri_parse_and_splice():
+    payload = {"d": json.dumps([{"Index Name": "Nifty 50", "Date": "02 Jan 2020", "TotalReturnsIndex": "1,000.0"},
+                                {"Index Name": "Nifty 50", "Date": "03 Jan 2020", "TotalReturnsIndex": "1010"}])}
+    s = parse_response(payload)
+    assert list(s.values) == [1000.0, 1010.0]
+    proxy = pd.Series([50.0, 50.5, 51.0, 51.51], index=pd.to_datetime(["2020-01-02", "2020-01-03", "2020-01-04",
+                                                                        "2020-01-05"]))
+    sp = splice(s, proxy)
+    assert sp.index[-1] == pd.Timestamp("2020-01-05")
+    assert sp.iloc[-1] == pytest.approx(1010 * 51.51 / 50.5)
