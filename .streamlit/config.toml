@@ -1,0 +1,89 @@
+# Portfolio analysis theme: calm neutral surfaces, one deep-blue accent, and chart colours
+# checked for colour-vision deficiencies in both modes (see pfa/fmt.py PALETTE, which mirrors these).
+# The settings menu keeps the light / dark toggle.
+
+[client]
+toolbarMode = "minimal"   # no Deploy button: this app runs locally
+
+[theme]
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+headingFontSizes = ["26px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [650, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.55rem"
+metricValueFontWeight = 600
+baseRadius = "0.6rem"
+buttonRadius = "0.5rem"
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.light]
+primaryColor = "#1F5FBF"
+linkColor = "#1F5FBF"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F9"
+codeBackgroundColor = "#F4F6F9"
+textColor = "#111827"
+codeTextColor = "#374151"
+borderColor = "#E3E7ED"
+greenColor = "#0F9D76"
+redColor = "#E0453A"
+blueColor = "#257DE0"
+orangeColor = "#F47230"
+yellowColor = "#C98A00"
+violetColor = "#6A4CE2"
+grayColor = "#6B7280"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+chartSequentialColors = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+dataframeBorderColor = "#E3E7ED"
+dataframeHeaderBackgroundColor = "#F7F8FA"
+dataframeHeaderTextColor = "#4B5563"
+
+[theme.light.sidebar]
+backgroundColor = "#F7F9FC"
+secondaryBackgroundColor = "#EEF2F7"
+codeBackgroundColor = "#EEF2F7"
+textColor = "#111827"
+codeTextColor = "#374151"
+borderColor = "#E3E7ED"
+primaryColor = "#1F5FBF"
+linkColor = "#1F5FBF"
+
+[theme.dark]
+primaryColor = "#2F6FDB"
+linkColor = "#7FB0FF"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#161B24"
+codeBackgroundColor = "#161B24"
+textColor = "#E6E9EF"
+codeTextColor = "#C9D1DC"
+borderColor = "#262C36"
+greenColor = "#22B38A"
+redColor = "#EF5B50"
+blueColor = "#338CED"
+orangeColor = "#E76624"
+yellowColor = "#D28E05"
+violetColor = "#9887EF"
+grayColor = "#9CA3AF"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]
+chartSequentialColors = ["#0e2a52", "#0e3d7e", "#1757ac", "#1b64be", "#2370cd", "#257de0", "#338ced", "#519ced", "#84b9f3", "#b6d5f8"]
+dataframeBorderColor = "#262C36"
+dataframeHeaderBackgroundColor = "#131820"
+dataframeHeaderTextColor = "#9CA3AF"
+
+[theme.dark.sidebar]
+backgroundColor = "#11151C"
+secondaryBackgroundColor = "#1A202A"
+codeBackgroundColor = "#1A202A"
+textColor = "#E6E9EF"
+codeTextColor = "#C9D1DC"
+borderColor = "#262C36"
+primaryColor = "#2F6FDB"
+linkColor = "#7FB0FF"

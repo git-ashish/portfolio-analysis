@@ -215,3 +215,42 @@ def test_add_statement_archives_fully_covered(tmp_path, monkeypatch):
     assert (tmp_path / "archive" / "pdf" / "old.pdf").read_bytes() == b"%PDF-old"
     assert (tmp_path / "statements" / "pdf" / "new.pdf").exists()
     assert store.add_statement(_ranged("new", [h], "2020-01-01", "2023-12-31"))["duplicate"]
+
+
+def test_compare_portfolios_uses_period_with_money():
+    from pfa.analysis import analyze
+    nav_a = _nav("2023-01-01", 731, 0.0005)
+    nav_b = _nav("2023-01-01", 731, 0.001)
+    navs = FakeNavs({"1": nav_a, "2": nav_b})
+    a0, b1 = nav_a["2023-01-01"], nav_b["2024-01-01"]
+    s = _ranged("s", [_holding("AAAAA1111A", "F1", "INFA", "1", [_t("2023-01-01", "PURCHASE", 1000, 1000 / a0, a0,
+                                                                       1000 / a0)], 1000 / a0),
+                      _holding("BBBBB2222B", "F2", "INFB", "2", [_t("2024-01-01", "PURCHASE", 1000, 1000 / b1, b1,
+                                                                       1000 / b1)], 1000 / b1)],
+                "2023-01-01", "2024-12-31")
+    panel = build_panel(merge_statements([s]), navs, {"AAAAA1111A": "A", "BBBBB2222B": "B"})
+    res = analyze(panel, ["A"], start="2023-01-01", navs=navs, compare_with=["B", "A"])
+    cmp = res.benchmarks["Portfolio: B"]
+    assert res.compare.label == "B"
+    assert cmp["result"]["start"] == pd.Timestamp("2024-01-01")
+    days = (nav_b.index[-1] - pd.Timestamp("2024-01-01")).days     # NAV is carried flat after its last day
+    assert cmp["result"]["index"].iloc[-1] / 100 == pytest.approx(1.001 ** days, rel=1e-6)
+    assert cmp["stats"]["excess_cagr"] < 0          # B's fund grows faster than A's
+    assert analyze(panel, ["A"], navs=navs, compare_with=["A"]).compare is None
+
+
+def test_indian_rupee_formatting():
+    from pfa.fmt import inr, inr_short, inr_unit
+    assert inr(0) == "₹0"
+    assert inr(999) == "₹999"
+    assert inr(1000) == "₹1,000"
+    assert inr(123456) == "₹1,23,456"
+    assert inr(12345678.4) == "₹1,23,45,678"
+    assert inr(-1234567) == "−₹12,34,567"
+    assert inr(1234.567, 2) == "₹1,234.57"
+    assert inr(float("nan")) == "" and inr(None) == ""
+    assert inr_short(45600) == "₹45,600"
+    assert inr_short(1234567) == "₹12.35 L"
+    assert inr_short(123456789) == "₹12.35 Cr"
+    assert inr_short(-250000) == "−₹2.50 L"
+    assert inr_unit(5e4) == (1.0, "") and inr_unit(5e5) == (1e5, "L") and inr_unit(5e7) == (1e7, "Cr")

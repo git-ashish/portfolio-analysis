@@ -36,6 +36,9 @@ After that it is cached and refreshed every 12 hours.
    fully covers are moved to `data/archive/`.
 2. **Name** each PAN (for example Me, Me HUF, Spouse) under *Portfolio names*.
 3. **Choose portfolio(s)**: one, several, or **All**. The selected portfolios are combined.
+   Optionally pick **Compare with**: another portfolio or combination (for example Me + Me HUF against Spouse).
+   It is analysed over the same period and shown as a benchmark (measured from its first purchase) and in a
+   **Compare** tab with key figures side by side.
 4. **Choose the period.** The default start is 2017-01-01. The value held the day before the start
    counts as invested on the start date.
 5. **Pick benchmarks.** The options are listed below.
@@ -46,7 +49,8 @@ After that it is cached and refreshed every 12 hours.
 | Tab | What you get |
 |---|---|
 | Overview | Value vs net invested, growth of ₹100 vs benchmarks, all key figures |
-| Monthly returns | The month × year heatmap (red/green, compounded year column), plus a *portfolio minus benchmark* heatmap |
+| Monthly returns | The month × year heatmap (red = loss, teal-green = gain, shaded by size; compounded year column), plus a *portfolio minus benchmark* heatmap |
+| Compare | Shown when *Compare with* is set: key figures side by side, value over time, growth of ₹100, calendar-year returns |
 | Benchmarks | CAGR vs index, "same ₹ into the index" XIRR and value, beta, correlation, tracking error, information ratio, up/down capture, calendar-year bars, rolling 1/3/5-year returns |
 | Holdings | Per-scheme units, invested, value, gain, XIRR and weight (exited holdings optional) |
 | Allocation | By category, investor, AMC and asset type |
@@ -127,7 +131,8 @@ python -m pfa report --start 2017-01-01 --portfolio Me "Me HUF" --benchmark "Nif
 ## Project layout
 
 ```
-app.py               Streamlit UI
+app.py               Streamlit UI (charts are ECharts; the open tab and selections live in the URL)
+.streamlit/config.toml  theme: light/dark, colour-blind-checked chart palettes
 pfa/cas.py           CAS PDF -> normalised statement
 pfa/store.py         local storage (statements, PDFs, archive), settings, newest-wins merging
 pfa/nav.py           NAV history (mfapi.in) with cache
@@ -137,6 +142,8 @@ pfa/benchmarks.py    benchmark list, blends, CSV import, comparison statistics
 pfa/niftyindices.py  TRI download from niftyindices.com
 pfa/analysis.py      one-call analysis for a selection
 pfa/reports.py       PDF + Excel
+pfa/fmt.py           Indian ₹ formatting (12,34,567 · lakh / crore) and the shared palette
+pfa/viz.py           ECharts option builders
 tests/               unit tests on synthetic data (pytest)
 ```
 

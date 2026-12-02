@@ -26,6 +26,7 @@ class Analysis:
     reconciliation: pd.DataFrame | None = None
     warnings: list[str] = field(default_factory=list)
     transactions: pd.DataFrame | None = None
+    compare: "Analysis | None" = None                    # the other portfolio set, when comparing
 
 
 def load_panel(navs: NavStore | None = None, end=None) -> tuple[Panel, dict]:
@@ -52,7 +53,10 @@ def transactions_frame(merged: dict, pan_alias: dict) -> pd.DataFrame:
 def analyze(panel: Panel, investors: list[str] | None, start=None, end=None,
             benchmarks: list[str] | None = None, navs: NavStore | None = None,
             risk_free: float = 0.065, include_partial_month: bool = False,
-            merged: dict | None = None) -> Analysis:
+            merged: dict | None = None, compare_with: list[str] | None = None) -> Analysis:
+    """Analyse the chosen portfolios. `compare_with` names another set of portfolios: it is analysed over
+    the same period (a.compare) and added to a.benchmarks as "Portfolio: <label>", compared over the
+    days it actually holds money."""
     info = panel.info
     sel = info if not investors else info[info["investor"].isin(investors)]
     ids = list(sel.index)
@@ -90,6 +94,19 @@ def analyze(panel: Panel, investors: list[str] | None, start=None, end=None,
             a.warnings.append(f"Benchmark {name}: niftyindices.com TRI unavailable, using the index fund instead.")
         key = src.split(":", 1)[0] + " " + src.split(":", 1)[1].strip() if name.startswith("blend:") else name
         a.benchmarks[key] = {"result": res, "stats": stats, "source": src}
+    other = [i for i in (compare_with or []) if i not in chosen]
+    if other:
+        b = analyze(panel, other, start=start, end=end, navs=navs, risk_free=risk_free,
+                    include_partial_month=include_partial_month, merged=merged)
+        live = b.df.index[b.df["value"] > 1e-6]       # before its first purchase / after a full exit
+        if len(live) < 2 or live[-1] < df.index[0]:
+            a.warnings.append(f"Comparison with {b.label}: no overlapping period with money invested.")
+        else:
+            res = M.benchmark(df[df.index <= live[-1]], b.df["index"].loc[live[0]:live[-1]])
+            a.benchmarks[f"Portfolio: {b.label}"] = {
+                "result": res, "stats": compare_stats(res["port_m"], res["bench_m"]),
+                "source": f"Your portfolio {b.label} (time-weighted), {live[0]:%d %b %Y} → {live[-1]:%d %b %Y}"}
+            a.compare = b
     return a
 
 

@@ -1,8 +1,7 @@
 casparser>=1.4
-streamlit>=1.40
+streamlit>=1.68  # st.echarts_chart, horizontal containers
 pandas>=2.1
 numpy>=1.26
-plotly>=5.20
 matplotlib>=3.8
 openpyxl>=3.1
 requests>=2.31

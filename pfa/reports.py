@@ -14,9 +14,12 @@ from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 from .analysis import Analysis  # noqa: E402
+from .fmt import EXCEL_INR, PALETTE, inr, inr_short, inr_unit  # noqa: E402
 from .metrics import MONTHS, drawdown  # noqa: E402
 
-RED, GREEN, GREY, WHITE, NAVY = "#FF0000", "#A9D08E", "#A6A6A6", "#FFFFFF", "#1F3864"
+_P = PALETTE["light"]
+RED, GREEN, GREY, WHITE, NAVY = _P["heat"][0], _P["heat"][2], "#E5E7EB", "#FFFFFF", "#1F2A44"
+EDGE, INK, MUTED = "#D1D5DB", _P["ink"], _P["muted"]
 plt.rcParams["font.family"] = "DejaVu Sans"
 
 
@@ -25,24 +28,24 @@ def _pct(v, d=2):
 
 
 def _inr(v):
-    if v is None or (isinstance(v, float) and np.isnan(v)):
-        return ""
-    return f"₹ {v:,.0f}"
+    return inr(v)
 
 
-def _lakh(v):
-    return f"{v/1e5:,.2f} L"
+def _inr_both(v):
+    """Full Indian-grouped amount, plus lakh / crore in brackets when it's at least a lakh."""
+    full, short = inr(v), inr_short(v)
+    return full if full == short else f"{full}  ({short})"
 
 
 def kpis(a: Analysis) -> list[tuple[str, str]]:
     s = a.summary
     out = [
         ("Period", f"{s['start']:%d-%b-%Y} to {s['end']:%d-%b-%Y}"),
-        ("Invested (incl. opening value)", _inr(s["invested"])),
-        ("Withdrawn", _inr(s["withdrawn"])),
-        ("Net invested", _inr(s["net_invested"])),
-        ("Current value", _inr(s["value"])),
-        ("Gain", _inr(s["gain"])),
+        ("Invested (incl. opening value)", _inr_both(s["invested"])),
+        ("Withdrawn", _inr_both(s["withdrawn"])),
+        ("Net invested", _inr_both(s["net_invested"])),
+        ("Current value", _inr_both(s["value"])),
+        ("Gain", _inr_both(s["gain"])),
         ("XIRR (money-weighted)", _pct(s["xirr"])),
         ("TWR annualised", _pct(s["twr_cagr"])),
         ("TWR cumulative", _pct(s["twr_total"])),
@@ -60,8 +63,24 @@ def kpis(a: Analysis) -> list[tuple[str, str]]:
 
 
 # ------------------------------------------------------------------ PDF
+def _signed(v) -> str:
+    if v is None or pd.isna(v):
+        return ""
+    v = round(float(v) * 100, 2) + 0.0
+    return "0.00%" if v == 0 else f"{v:+.2f}".replace("-", "−") + "%"
+
+
 def _heatmap(ax, tbl: pd.DataFrame, first_start: pd.Timestamp):
-    cols = [""] + MONTHS + ["Year"]
+    """Same diverging scale as the app: red - neutral - teal-green, shaded by size, symmetric around 0."""
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+    cmap = LinearSegmentedColormap.from_list("gl", _P["heat"])
+    mv = np.abs(tbl[MONTHS].to_numpy(dtype=float)); mv = mv[~np.isnan(mv)]
+    mmax = max(0.02, float(np.percentile(mv, 95))) if mv.size else 0.05
+    yv_all = np.abs(tbl["Year"].to_numpy(dtype=float)); yv_all = yv_all[~np.isnan(yv_all)]
+    ymax = max(0.05, float(yv_all.max())) if yv_all.size else 0.1
+    mnorm, ynorm = TwoSlopeNorm(0, -mmax, mmax), TwoSlopeNorm(0, -ymax, ymax)
+    shade = lambda v, n: cmap(n(float(np.clip(v, n.vmin, n.vmax))))  # noqa: E731
+    cols = [""] + [m[:3] for m in MONTHS] + ["Year"]
     cells, colours = [cols], [[WHITE] * 14]
     for y in tbl.index:
         r, c = [str(y)], [WHITE]
@@ -71,9 +90,9 @@ def _heatmap(ax, tbl: pd.DataFrame, first_start: pd.Timestamp):
                 r.append("")
                 c.append(GREY if (y, mi + 1) < (first_start.year, first_start.month) else WHITE)
             else:
-                r.append(_pct(v)); c.append(RED if v < 0 else GREEN)
+                r.append(_signed(v)); c.append(shade(v, mnorm))
         yv = tbl.loc[y, "Year"]
-        r.append(_pct(yv)); c.append(WHITE if pd.isna(yv) else (RED if yv < 0 else GREEN))
+        r.append(_signed(yv)); c.append(WHITE if pd.isna(yv) else shade(yv, ynorm))
         cells.append(r); colours.append(c)
     t = ax.table(cellText=cells, cellColours=colours, loc="center", cellLoc="center",
                  colWidths=[0.07] + [0.0705] * 12 + [0.084])
@@ -82,7 +101,8 @@ def _heatmap(ax, tbl: pd.DataFrame, first_start: pd.Timestamp):
     t.set_fontsize(11 if n <= 18 else 9)
     t.scale(1, min(2.9, 46 / max(n + 1, 1)))
     for (ri, ci), c in t.get_celld().items():
-        c.set_edgecolor("black"); c.set_linewidth(0.8)
+        c.set_edgecolor(WHITE); c.set_linewidth(1.5)
+        c.get_text().set_color(INK)
         if ci == 13 and ri > 0:
             c.get_text().set_fontweight("bold")
     ax.axis("off")
@@ -92,7 +112,7 @@ def _table(ax, rows, header, col_widths, fontsize=9, scale=1.5, align="left"):
     t = ax.table(cellText=rows, colLabels=header, loc="upper left", cellLoc=align, colWidths=col_widths)
     t.auto_set_font_size(False); t.set_fontsize(fontsize); t.scale(1, scale)
     for (ri, ci), c in t.get_celld().items():
-        c.set_edgecolor("#BFBFBF")
+        c.set_edgecolor(EDGE)
         if ri == 0:
             c.set_facecolor(NAVY); c.get_text().set_color("white"); c.get_text().set_fontweight("bold")
     ax.axis("off")
@@ -109,7 +129,7 @@ def build_pdf(a: Analysis) -> bytes:
         fig.suptitle(f"{a.label} — Full Portfolio Monthly Performance", fontsize=15, fontweight="bold", y=0.955)
         fig.text(0.5, 0.925, f"Time-weighted, chain-linked returns net of stamp duty and STT, "
                  f"{a.start:%b %Y} – {a.end:%b %Y}", ha="center", fontsize=10, color="#444")
-        fig.text(0.02, 0.03, "Grey = before start.  Year = compounded monthly returns (first and last years may be "
+        fig.text(0.02, 0.03, "Red = loss, teal-green = gain, deeper for bigger moves. Grey = before start.  Year = compounded monthly returns (first and last years may be "
                  "part-years). Incomplete current month left blank.", fontsize=8.5, color="#555")
         pdf.savefig(fig); plt.close(fig)
 
@@ -118,17 +138,24 @@ def build_pdf(a: Analysis) -> bytes:
         fig.suptitle(f"{a.label} — Overview", fontsize=15, fontweight="bold", y=0.96)
         ax = fig.add_axes([0.06, 0.52, 0.42, 0.36])
         df = a.df
-        ax.plot(df.index, df["value"] / 1e5, color="#2E75B6", lw=1.6, label="Value")
-        ax.plot(df.index, df["flow"].cumsum() / 1e5, color="#7F7F7F", lw=1.2, ls="--", label="Net invested")
-        ax.set_title("Value vs net invested (₹ lakh)", fontsize=11, loc="left")
+        div, unit = inr_unit(max(df["value"].abs().max(), df["flow"].cumsum().abs().max()))
+        ax.plot(df.index, df["value"] / div, color=_P["series"][0], lw=1.8, label="Value")
+        ax.plot(df.index, df["flow"].cumsum() / div, color=_P["neutral"], lw=1.2, drawstyle="steps-post",
+                label="Net invested")
+        ax.set_title("Value vs net invested" + (f" (₹ {'crore' if unit == 'Cr' else 'lakh'})" if unit else " (₹)"),
+                     fontsize=11, loc="left")
         ax.legend(frameon=False, loc="upper left"); ax.grid(alpha=0.3)
         ax2 = fig.add_axes([0.55, 0.52, 0.42, 0.36])
-        ax2.plot(df.index, df["index"], color="#2E75B6", lw=1.6, label="Portfolio (TWR)")
-        colors = ["#C55A11", "#548235", "#7030A0", "#BF9000", "#2F5597"]
-        for i, (n, b) in enumerate(a.benchmarks.items()):
+        ax2.plot(df.index, df["index"], color=_P["series"][0], lw=1.8, label="Portfolio (TWR)")
+        bench_slot = 2
+        for n, b in a.benchmarks.items():
             res = b["result"]
             base = df["index"].asof(res["start"])
-            ax2.plot(res["index"].index, res["index"] / 100 * base, lw=1.1, color=colors[i % 5], label=n)
+            if n.startswith("Portfolio: "):
+                color = _P["series"][1]                      # slot 2 is reserved for a compared portfolio
+            else:
+                color = _P["series"][min(bench_slot, 7)]; bench_slot += 1
+            ax2.plot(res["index"].index, res["index"] / 100 * base, lw=1.1, color=color, label=n)
         ax2.set_title("Growth of ₹100 (time-weighted)", fontsize=11, loc="left")
         ax2.legend(frameon=False, loc="upper left", fontsize=8); ax2.grid(alpha=0.3)
         for x in (ax, ax2):
@@ -159,7 +186,7 @@ def build_pdf(a: Analysis) -> bytes:
                [0.08, 0.16, 0.16, 0.16, 0.16, 0.16, 0.1], 9, 1.4, "right")
         ax = fig.add_axes([0.06, 0.07, 0.88, 0.30])
         dd = drawdown(df) * 100
-        ax.fill_between(dd.index, dd, 0, color="#C00000", alpha=0.35); ax.plot(dd.index, dd, color="#C00000", lw=0.8)
+        ax.fill_between(dd.index, dd, 0, color=_P["loss"], alpha=0.25); ax.plot(dd.index, dd, color=_P["loss"], lw=0.9)
         ax.set_title("Drawdown from previous peak (time-weighted, %)", fontsize=11, loc="left"); ax.grid(alpha=0.3)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
@@ -216,10 +243,10 @@ def build_excel(a: Analysis) -> bytes:
     F = "Arial"
     thin = Side(style="thin", color="000000"); box = Border(left=thin, right=thin, top=thin, bottom=thin)
     hair = Side(style="thin", color="BFBFBF"); hbox = Border(left=hair, right=hair, top=hair, bottom=hair)
-    HDR = PatternFill("solid", fgColor="1F3864")
-    REDF, GREENF, GREYF = (PatternFill("solid", fgColor=c) for c in ("FF0000", "A9D08E", "A6A6A6"))
+    HDR = PatternFill("solid", fgColor=NAVY.lstrip("#"))
+    REDF, GREENF, GREYF = (PatternFill("solid", fgColor=c.lstrip("#").upper()) for c in (RED, GREEN, GREY))
     BLUE = Font(name=F, color="0000FF", size=10); BLK = Font(name=F, size=10)
-    INR = '#,##0;(#,##0);"-"'; PCT = '0.00%;-0.00%;0.00%'
+    INR = EXCEL_INR; PCT = '0.00%;-0.00%;0.00%'
 
     wb = Workbook()
 

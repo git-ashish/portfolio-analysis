@@ -1,6 +1,6 @@
-"""Portfolio Analysis — local Streamlit app for CAMS / KFintech CAS statements.
+"""Portfolio analysis: local Streamlit app for CAMS / KFintech CAS statements.
 
-Run:  streamlit run app.py
+Run:  ./run.sh   (or: streamlit run app.py)
 """
 from __future__ import annotations
 
@@ -11,31 +11,30 @@ from datetime import date
 
 import numpy as np
 import pandas as pd
-import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
 from pfa import metrics as M
 from pfa import store
-from pfa.analysis import analyze, transactions_frame
+from pfa import viz
+from pfa.analysis import analyze
 from pfa.benchmarks import BENCHMARKS, save_index_csv
 from pfa.cas import CASError, parse_cas
 from pfa.engine import build_panel
+from pfa.fmt import inr, inr_short
 from pfa.nav import NavStore
 from pfa.niftyindices import TRI_NAMES
 from pfa.reports import build_excel, build_pdf, kpis
 
-st.set_page_config(page_title="Portfolio Analysis", page_icon="📈", layout="wide")
-RED, GREEN, GREY = "#FF0000", "#A9D08E", "#A6A6A6"
+st.set_page_config(page_title="Portfolio analysis", page_icon=":material/monitoring:", layout="wide")
 
 
 # ------------------------------------------------------------------ helpers
-def inr(v):
-    return "" if v is None or (isinstance(v, float) and np.isnan(v)) else f"₹{v:,.0f}"
-
-
 def pct(v, d=2):
     return "–" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v*100:.{d}f}%"
+
+
+def chart(option: dict, alt: str, height: int = 380, key: str | None = None):
+    st.echarts_chart(option, height=height, alt=alt, key=key)
 
 
 @st.cache_resource(show_spinner="Valuing every holding day by day…")
@@ -48,35 +47,23 @@ def get_panel(stmt_key: str, alias_key: str, offline: bool, _nonce: int):
     return panel, merged, nav_errors
 
 
-def heatmap_html(tbl: pd.DataFrame, start: pd.Timestamp) -> str:
-    head = "".join(f"<th>{c}</th>" for c in [""] + M.MONTHS + ["Year"])
-    rows = []
-    for y in tbl.index:
-        cells = [f"<td class='y'>{y}</td>"]
-        for i, m in enumerate(M.MONTHS):
-            v = tbl.loc[y, m]
-            if pd.isna(v):
-                bg = GREY if (y, i + 1) < (start.year, start.month) else "transparent"
-                cells.append(f"<td style='background:{bg}'></td>")
-            else:
-                cells.append(f"<td style='background:{RED if v < 0 else GREEN}'>{v*100:.2f}%</td>")
-        yv = tbl.loc[y, "Year"]
-        bg = "transparent" if pd.isna(yv) else (RED if yv < 0 else GREEN)
-        cells.append(f"<td style='background:{bg};font-weight:700'>{'' if pd.isna(yv) else f'{yv*100:.2f}%'}</td>")
-        rows.append("<tr>" + "".join(cells) + "</tr>")
-    return f"""
-    <style>
-      table.hm {{border-collapse:collapse;width:100%;font-size:13px}}
-      table.hm th, table.hm td {{border:1px solid #333;padding:7px 4px;text-align:center;color:#000}}
-      table.hm th {{background:#fff;font-weight:500}}
-      table.hm td.y {{background:#fff}}
-    </style>
-    <table class='hm'><tr>{head}</tr>{''.join(rows)}</table>"""
+@st.cache_resource(max_entries=8, show_spinner="Crunching numbers…")
+def run_analysis(stmt_key, alias_key, offline, nonce, sel, compare, start, end, names, rf, partial, _panel, _merged):
+    """Cached per selection, so widget changes inside tabs (filters, rolling period) don't recompute everything.
+    The first four arguments tie the entry to the panel it was built from. Treat the result as read-only."""
+    return analyze(_panel, list(sel), start=pd.Timestamp(start), end=pd.Timestamp(end), benchmarks=list(names),
+                   navs=NavStore(offline=offline), risk_free=rf, include_partial_month=partial, merged=_merged,
+                   compare_with=list(compare))
+
+
+def year_returns(m: pd.Series) -> pd.Series:
+    """Compounded calendar-year returns from monthly returns (PeriodIndex)."""
+    return (1 + m).groupby(m.index.year).prod() - 1
 
 
 # ------------------------------------------------------------------ sidebar: statements
 settings = store.load_settings()
-st.sidebar.title("📈 Portfolio Analysis")
+st.sidebar.title("Portfolio analysis")
 
 _stored = store.list_statements()
 with st.sidebar.expander("① Add / update CAS statements" if _stored else "① Upload CAS statements",
@@ -108,7 +95,7 @@ with st.sidebar.expander("① Add / update CAS statements" if _stored else "① 
 
 stmts = store.list_statements()
 if not stmts:
-    st.title("Portfolio Analysis")
+    st.title("Portfolio analysis")
     st.info("Upload a detailed CAS PDF in the sidebar to get started. Everything stays on this computer "
             "(saved under the `data/` folder).")
     st.stop()
@@ -119,7 +106,7 @@ with st.sidebar.expander(f"Stored statements ({len(stmts)}) · data up to {_upto
         c1, c2 = st.columns([5, 1])
         c1.markdown(f"**{s['source_file']}**  \n{s['investor_name']} · {s['period_from']} → {s['period_to']}  \n"
                     f"PANs: {', '.join(s['pans'])}")
-        if c2.button("🗑", key=f"del{s['id']}", help="Remove this statement"):
+        if c2.button("", icon=":material/delete:", key=f"del{s['id']}", help="Remove this statement"):
             store.delete_statement(s["id"]); st.cache_resource.clear(); st.rerun()
 
 with st.sidebar.expander("Portfolio names"):
@@ -148,9 +135,17 @@ except Exception as e:
 # ------------------------------------------------------------------ sidebar: selection
 st.sidebar.markdown("### ② Choose portfolio & period")
 investors = sorted(panel.info["investor"].unique())
-choice = st.sidebar.multiselect("Portfolio(s)", ["All"] + investors, default=["All"],
+choice = st.sidebar.multiselect("Portfolio(s)", ["All"] + investors, default=["All"], key="portfolios",
+                                bind="query-params",
                                 help="Pick one, several, or All. Selected portfolios are combined.")
 sel = investors if (not choice or "All" in choice) else [c for c in choice if c != "All"]
+others = [i for i in investors if i not in sel]
+# keep the comparison choice valid when the main selection changes (an option may have moved across)
+st.session_state["compare_with"] = [c for c in st.session_state.get("compare_with", []) if c in others]
+compare = st.sidebar.multiselect(
+    "Compare with (optional)", others, disabled=not others, key="compare_with", bind="query-params",
+    help="Another portfolio, or several combined, analysed over the same period. It appears with the "
+         "benchmarks and in a Compare tab." if others else "Every portfolio is already in the selection above.")
 
 first_date = panel.value.index[0].date()
 last_date = panel.end.date()
@@ -213,7 +208,6 @@ with st.sidebar.expander("Settings"):
     if rf != settings.get("risk_free"):
         settings["risk_free"] = rf; store.save_settings(settings)
     if st.button("Refresh NAVs now"):
-        import time
         from pfa.store import data_dir
         for p in (data_dir() / "nav_cache").glob("*.json"):
             try:
@@ -223,64 +217,72 @@ with st.sidebar.expander("Settings"):
         st.session_state.nonce += 1; st.cache_resource.clear(); st.rerun()
 
 # ------------------------------------------------------------------ analysis
-with st.spinner("Crunching numbers…"):
-    navs = NavStore(offline=offline)
-    a = analyze(panel, sel, start=pd.Timestamp(start), end=pd.Timestamp(end), benchmarks=names, navs=navs,
-                risk_free=rf, include_partial_month=partial, merged=merged)
+a = run_analysis(stmt_key, alias_key, offline, st.session_state.nonce, tuple(sel), tuple(compare), start, end,
+                 tuple(names), rf, partial, panel, merged)
 s = a.summary
+b_an = a.compare
 
+mode = "dark" if st.context.theme.type == "dark" else "light"
+active = int((a.holdings["Status"] == "Active").sum())
 st.title(a.label)
-st.caption(f"{a.start:%d %b %Y} → {a.end:%d %b %Y} · {len(a.holdings[a.holdings['Status'] == 'Active'])} active holdings "
-           f"· values at latest AMFI NAV")
-k = st.columns(6)
-k[0].metric("Current value", inr(s["value"]))
-k[1].metric("Net invested", inr(s["net_invested"]))
-k[2].metric("Gain", inr(s["gain"]))
-k[3].metric("XIRR", pct(s["xirr"]))
-k[4].metric("TWR (annualised)", pct(s["twr_cagr"]))
-k[5].metric("YTD (TWR)", pct(s["twr_ytd"]))
+st.caption(f"{a.start:%d %b %Y} → {a.end:%d %b %Y} · {active} active holdings · values at latest AMFI NAV")
+gain_pct = s["gain"] / s["net_invested"] if s["net_invested"] else None
+with st.container(horizontal=True):
+    st.metric("Current value", inr_short(s["value"]), help=inr(s["value"]), border=True, height="stretch")
+    st.metric("Net invested", inr_short(s["net_invested"]), help=inr(s["net_invested"]), border=True,
+              height="stretch")
+    st.metric("Gain", inr_short(s["gain"]), delta=pct(gain_pct, 1) if gain_pct is not None else None,
+              help=f"{inr(s['gain'])}, as a share of net invested", border=True, height="stretch")
+    st.metric("XIRR", pct(s["xirr"]), help="Money-weighted return on your actual cash flows", border=True,
+              height="stretch")
+    st.metric("TWR a year", pct(s["twr_cagr"]), help="Time-weighted: how the funds did, ignoring timing",
+              border=True, height="stretch")
+    st.metric("Year to date", pct(s["twr_ytd"]), help="Time-weighted, since 1 January", border=True,
+              height="stretch")
 
-tabs = st.tabs(["Overview", "Monthly returns", "Benchmarks", "Holdings", "Allocation",
-                "Yearly & cash flows", "Risk", "Transactions", "Data quality", "Reports"])
+tab_names = ["Overview", "Monthly returns", "Benchmarks", "Holdings", "Allocation",
+             "Yearly & cash flows", "Risk", "Transactions", "Data quality", "Reports"]
+if b_an is not None:
+    tab_names.insert(3, "Compare")
+# the open tab is kept in the URL (?tab=...), so a view can be bookmarked or shared
+T = dict(zip(tab_names, st.tabs(tab_names, key="tab", bind="query-params")))
 df = a.df
 
-with tabs[0]:
+with T["Overview"]:
     c1, c2 = st.columns(2)
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=df.index, y=df["value"], name="Value", line=dict(color="#2E75B6")))
-    fig.add_trace(go.Scatter(x=df.index, y=df["flow"].cumsum(), name="Net invested",
-                             line=dict(color="#7F7F7F", dash="dash")))
-    fig.update_layout(title="Value vs net invested", height=420, yaxis_tickprefix="₹", legend=dict(orientation="h"))
-    c1.plotly_chart(fig, width="stretch")
-    fig = go.Figure()
-    fig.add_trace(go.Scatter(x=df.index, y=df["index"], name="Portfolio (TWR)", line=dict(color="#2E75B6", width=2)))
-    for n, b in a.benchmarks.items():
-        res = b["result"]; base = df["index"].asof(res["start"])
-        fig.add_trace(go.Scatter(x=res["index"].index, y=res["index"] / 100 * base, name=n, line=dict(width=1.2)))
-    fig.update_layout(title="Growth of ₹100 (time-weighted)", height=420, legend=dict(orientation="h"))
-    c2.plotly_chart(fig, width="stretch")
-    st.dataframe(pd.DataFrame(kpis(a), columns=["Metric", "Value"]), hide_index=True, width="stretch")
+    with c1:
+        chart(viz.value_vs_invested(df, mode), height=400,
+              alt=f"Value {inr_short(s['value'])} against net invested {inr_short(s['net_invested'])}")
+    with c2:
+        chart(viz.growth(df, a.benchmarks, mode, "Portfolio"), height=400,
+              alt=f"Growth of ₹100: portfolio {pct(s['twr_cagr'])} a year against the chosen benchmarks")
+    st.dataframe(pd.DataFrame(kpis(a), columns=["Metric", "Value"]), hide_index=True, width="stretch",
+                 alt="Key figures for the selected portfolios")
 
-with tabs[1]:
-    st.subheader(f"{a.label} — Full Portfolio Monthly Performance")
-    st.markdown(heatmap_html(a.monthly, a.start), unsafe_allow_html=True)
-    st.caption("Time-weighted, chain-linked; net of stamp duty & STT. Year = compounded months. Grey = before start.")
+with T["Monthly returns"]:
+    chart(viz.returns_heatmap(a.monthly, mode, f"{a.label}: monthly returns (time-weighted)"),
+          height=viz.heatmap_height(a.monthly),
+          alt=f"Monthly returns by year; {s['positive_months']} of {s['months']} months positive")
+    st.caption("Chain-linked, net of stamp duty and STT. Year = compounded months; the first and last years may be "
+               "part-years. Blank = before the start date or the current, incomplete month. Red is a loss, "
+               "teal-green a gain, deeper for bigger moves.")
     if a.benchmarks:
-        bn = st.selectbox("Compare month by month with", list(a.benchmarks))
+        bn = st.selectbox("Compare month by month with", list(a.benchmarks), key="diff_bench")
         b = a.benchmarks[bn]["result"]
         bt = pd.DataFrame({"p": b["port_m"], "b": b["bench_m"]}).dropna()
-        bt["diff"] = bt["p"] - bt["b"]
-        d = bt["diff"]
-        diff_tbl = pd.DataFrame(index=sorted({p.year for p in d.index}), columns=M.MONTHS + ["Year"], dtype=float)
-        for p, v in d.items():
-            diff_tbl.loc[p.year, M.MONTHS[p.month - 1]] = v
+        diff_tbl = pd.DataFrame(index=sorted({p.year for p in bt.index}), columns=M.MONTHS + ["Year"], dtype=float)
+        for p_, v in (bt["p"] - bt["b"]).items():
+            diff_tbl.loc[p_.year, M.MONTHS[p_.month - 1]] = v
         for y in diff_tbl.index:
-            g = bt[[p.year == y for p in bt.index]]
+            g = bt[[p_.year == y for p_ in bt.index]]
             diff_tbl.loc[y, "Year"] = (1 + g["p"]).prod() - (1 + g["b"]).prod()
-        st.markdown(f"**Portfolio minus {bn}** (percentage points; green = you beat the index)")
-        st.markdown(heatmap_html(diff_tbl, b["start"]), unsafe_allow_html=True)
+        beat = int((bt["p"] > bt["b"]).sum())
+        chart(viz.returns_heatmap(diff_tbl, mode, f"Portfolio minus {bn} (percentage points)", unit=" pp"),
+              height=viz.heatmap_height(diff_tbl),
+              alt=f"Monthly gap to {bn}: ahead in {beat} of {len(bt)} months")
+        st.caption("Teal-green = you beat the benchmark that month, red = you trailed it.")
 
-with tabs[2]:
+with T["Benchmarks"]:
     if not a.benchmarks:
         st.info("Pick one or more indices in the sidebar.")
     else:
@@ -288,44 +290,72 @@ with tabs[2]:
         for n, b in a.benchmarks.items():
             stt, res = b["stats"], b["result"]
             rows.append({"Benchmark": n, "Data": b["source"], "Compared from": res["start"].date(),
-                         "Your CAGR (TWR)": pct(stt.get("port_cagr")), "Index CAGR": pct(stt.get("bench_cagr")),
+                         "Your CAGR (TWR)": pct(stt.get("port_cagr")), "Benchmark CAGR": pct(stt.get("bench_cagr")),
                          "Excess p.a.": pct(stt.get("excess_cagr")),
-                         "Your XIRR": pct(res["port_xirr"]), "Same ₹ in index — XIRR": pct(res["shadow_xirr"]),
+                         "Your XIRR": pct(res["port_xirr"]), "Same ₹ in benchmark — XIRR": pct(res["shadow_xirr"]),
                          "Your value": inr(float(res["port"]["value"].iloc[-1])),
-                         "Same ₹ in index — value": inr(float(res["shadow_value"].iloc[-1])),
+                         "Same ₹ in benchmark — value": inr(float(res["shadow_value"].iloc[-1])),
                          "Beta": f"{stt.get('beta'):.2f}" if stt.get("beta") is not None else "–",
                          "Correlation": f"{stt.get('correlation'):.2f}" if stt.get("correlation") is not None else "–",
                          "Tracking error": pct(stt.get("tracking_error")),
                          "Info ratio": f"{stt.get('information_ratio'):.2f}" if stt.get("information_ratio") is not None else "–",
                          "Up capture": pct(stt.get("up_capture"), 0), "Down capture": pct(stt.get("down_capture"), 0),
                          "Months beaten": f"{stt.get('months_beaten', 0)} / {stt.get('months', 0)}"})
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("“Same ₹ in index” replays your exact purchases and withdrawals into the index. "
-                   "Up/down capture: share of the index's average up/down month you captured.")
-        yr = []
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                     alt="Your returns against each benchmark over the period both have data")
+        st.caption("“Same ₹ in benchmark” replays your exact purchases and withdrawals into the benchmark. "
+                   "Up/down capture: share of the benchmark's average up/down month you captured. "
+                   "A compared portfolio counts as a benchmark here, measured over the dates it holds money.")
+        names_ = ["Portfolio"] + list(a.benchmarks)
+        colors = viz.slot_colors(names_, mode, "Portfolio")
+        yr = pd.DataFrame({"Portfolio": year_returns(M.monthly_returns(df))})
         for n, b in a.benchmarks.items():
-            res = b["result"]
-            pm, bm = res["port_m"], res["bench_m"]
-            for y in sorted({p.year for p in pm.index}):
-                yr.append({"Year": y, "Series": "Portfolio", "Return": (1 + pm[[p.year == y for p in pm.index]]).prod() - 1})
-                yr.append({"Year": y, "Series": n, "Return": (1 + bm[[p.year == y for p in bm.index]]).prod() - 1})
-        ydf = pd.DataFrame(yr).drop_duplicates(["Year", "Series"])
-        fig = px.bar(ydf, x="Year", y="Return", color="Series", barmode="group", title="Calendar-year returns")
-        fig.update_layout(yaxis_tickformat=".0%", height=420)
-        st.plotly_chart(fig, width="stretch")
-        roll = st.radio("Rolling period", [1, 3, 5], horizontal=True, format_func=lambda x: f"{x}-year")
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=(r := M.rolling_returns(df, roll)).index, y=r, name="Portfolio"))
+            yr[n] = year_returns(b["result"]["bench_m"])
+        chart(viz.grouped_years(yr.reset_index(names="Year"), colors, "Calendar-year returns"), height=400,
+              alt="Calendar-year returns of the portfolio and each benchmark")
+        roll = st.segmented_control("Rolling period", [1, 3, 5], default=1, format_func=lambda x: f"{x}-year",
+                                    key="roll") or 1
+        bench_roll = {}
         for n, b in a.benchmarks.items():
             bi = b["result"]["index"].resample("ME").last()
-            br = ((bi / bi.shift(12 * roll)) ** (1 / roll) - 1).dropna()
-            fig.add_trace(go.Scatter(x=br.index, y=br, name=n))
-        fig.update_layout(title=f"Rolling {roll}-year annualised return", yaxis_tickformat=".0%", height=400)
-        st.plotly_chart(fig, width="stretch")
+            bench_roll[n] = ((bi / bi.shift(12 * roll)) ** (1 / roll) - 1).dropna()
+        chart(viz.rolling(M.rolling_returns(df, roll), bench_roll, roll, mode, "Portfolio"), height=380,
+              alt=f"Rolling {roll}-year annualised return of the portfolio and each benchmark")
 
-with tabs[3]:
+if b_an is not None:
+    with T["Compare"]:
+        sb, cmp = b_an.summary, a.benchmarks.get(f"Portfolio: {b_an.label}")
+        st.subheader(f"{a.label} vs {b_an.label}")
+        kb = dict(kpis(b_an))
+        st.dataframe(pd.DataFrame([(k_, v_, kb.get(k_, "")) for k_, v_ in kpis(a)],
+                                  columns=["Metric", a.label, b_an.label]),
+                     hide_index=True, width="stretch", alt=f"Key figures side by side: {a.label} and {b_an.label}")
+        st.caption("Each column is measured on its own money: XIRR uses that set's own cash flows. "
+                   f"For time-weighted relative figures (beta, tracking error, months beaten) see the "
+                   f"“Portfolio: {b_an.label}” row in Benchmarks; Monthly returns can show the month-by-month gap.")
+        pal = viz.slot_colors([a.label, f"Portfolio: {b_an.label}"], mode, a.label)
+        colors = {a.label: pal[a.label], b_an.label: pal[f"Portfolio: {b_an.label}"]}
+        c1, c2 = st.columns(2)
+        with c1:
+            chart(viz.lines_by_entity({a.label: a.df["value"], b_an.label: b_an.df["value"]}, colors,
+                                      "Value over time", amount=True), height=400,
+                  alt=f"Value today: {a.label} {inr_short(s['value'])}, {b_an.label} {inr_short(sb['value'])}")
+        if cmp:
+            res = cmp["result"]
+            mine = df["index"][df.index >= res["start"]]
+            with c2:
+                chart(viz.lines_by_entity({a.label: mine / mine.iloc[0] * 100, b_an.label: res["index"]}, colors,
+                                          f"Growth of ₹100 from {res['start']:%d %b %Y} (time-weighted)",
+                                          amount=False), height=400,
+                      alt=f"Time-weighted growth: {a.label} {pct(cmp['stats'].get('port_cagr'))} a year, "
+                          f"{b_an.label} {pct(cmp['stats'].get('bench_cagr'))} a year")
+        yr = pd.DataFrame({a.label: a.yearly["TWR"], b_an.label: b_an.yearly["TWR"]})
+        chart(viz.grouped_years(yr.reset_index(names="Year"), colors, "Calendar-year returns (time-weighted)"),
+              height=380, alt=f"Calendar-year time-weighted returns, {a.label} and {b_an.label}")
+
+with T["Holdings"]:
     h = a.holdings.copy()
-    show_exited = st.checkbox("Include exited holdings", value=False)
+    show_exited = st.checkbox("Include exited holdings", value=False, key="show_exited")
     if not show_exited:
         h = h[h["Status"] == "Active"]
     fmt = h.copy()
@@ -334,75 +364,75 @@ with tabs[3]:
     for c in ("XIRR", "Weight"):
         fmt[c] = fmt[c].map(lambda v: pct(v, 1))
     fmt["Units"] = fmt["Units"].map(lambda v: f"{v:,.3f}")
+    fmt["NAV"] = fmt["NAV"].map(lambda v: inr(v, 4))
     st.dataframe(fmt[["Investor", "Scheme", "Category", "Units", "NAV", "Invested", "Withdrawn", "Value", "Gain",
                       "XIRR", "Weight", "First txn", "Status", "Folios"]], hide_index=True, width="stretch",
-                 height=600)
+                 height=600, alt="Holdings with units, invested amount, value, gain, XIRR and weight")
     st.caption("Per-holding XIRR and gain are measured from the chosen start date.")
 
-with tabs[4]:
+with T["Allocation"]:
     cols = st.columns(2)
     for i, by in enumerate(["Category", "Investor", "AMC", "Asset type"]):
         al = M.allocation(a.holdings, by).reset_index()
-        fig = px.pie(al, names=by, values="Value", hole=0.45, title=f"By {by.lower()}")
-        fig.update_traces(textinfo="percent+label", textposition="inside")
-        fig.update_layout(height=420, showlegend=False)
-        cols[i % 2].plotly_chart(fig, width="stretch")
+        al = al[al["Value"] > 0]
+        top = al.sort_values("Value", ascending=False).iloc[0] if len(al) else None
+        with cols[i % 2]:
+            chart(viz.share_bars(al, by, mode), height=90 + 30 * max(len(al), 1),
+                  alt=f"Share of value by {by if by.isupper() else by.lower()}" + (
+                      f"; largest is {top[by]} at {top['Value'] / al['Value'].sum():.0%}" if top is not None else ""))
 
-with tabs[5]:
+with T["Yearly & cash flows"]:
     y = a.yearly.copy()
     yf = y.copy()
     for c in ("Start value", "Invested", "Withdrawn", "Net flow", "End value", "Gain"):
         yf[c] = yf[c].map(inr)
     yf["TWR"] = yf["TWR"].map(pct)
-    st.dataframe(yf, width="stretch")
-    fig = go.Figure()
-    fig.add_trace(go.Bar(x=y.index, y=y["Invested"], name="Invested", marker_color="#2E75B6"))
-    fig.add_trace(go.Bar(x=y.index, y=-y["Withdrawn"], name="Withdrawn", marker_color="#C55A11"))
-    fig.update_layout(barmode="relative", title="Money in and out by year", yaxis_tickprefix="₹", height=400)
-    st.plotly_chart(fig, width="stretch")
+    st.dataframe(yf, width="stretch", alt="Start and end value, money in and out, gain and TWR for each year")
+    chart(viz.cash_flows(y, mode), height=380, alt="Money invested and withdrawn each year")
 
-with tabs[6]:
+with T["Risk"]:
     dd = M.drawdown(df)
-    fig = go.Figure(go.Scatter(x=dd.index, y=dd, fill="tozeroy", line=dict(color="#C00000")))
-    fig.update_layout(title="Drawdown from previous peak (TWR)", yaxis_tickformat=".0%", height=380)
-    st.plotly_chart(fig, width="stretch")
-    c = st.columns(4)
-    c[0].metric("Max drawdown", pct(s["max_drawdown"]))
-    c[1].metric("Volatility (ann.)", pct(s["volatility"]))
-    c[2].metric("Sharpe", f"{s['sharpe']:.2f}" if s["sharpe"] else "–")
-    c[3].metric("Sortino", f"{s['sortino']:.2f}" if s["sortino"] else "–")
-    m = M.monthly_returns(df)
-    fig = px.histogram(x=m.values, nbins=40, title="Distribution of monthly returns")
-    fig.update_layout(xaxis_tickformat=".0%", height=350, showlegend=False)
-    st.plotly_chart(fig, width="stretch")
+    chart(viz.drawdown_area(dd, mode), height=340,
+          alt=f"Drawdown from the previous peak; worst was {pct(s['max_drawdown'])}")
+    with st.container(horizontal=True):
+        st.metric("Max drawdown", pct(s["max_drawdown"]), border=True, height="stretch")
+        st.metric("Volatility a year", pct(s["volatility"]), border=True, height="stretch")
+        st.metric("Sharpe", f"{s['sharpe']:.2f}" if s["sharpe"] else "–", border=True, height="stretch")
+        st.metric("Sortino", f"{s['sortino']:.2f}" if s["sortino"] else "–", border=True, height="stretch")
+    chart(viz.return_histogram(M.monthly_returns(df), mode), height=340,
+          alt=f"Monthly returns: {s['positive_months']} of {s['months']} positive")
 
-with tabs[7]:
+with T["Transactions"]:
     tx = a.transactions
-    q = st.text_input("Filter (scheme, type, description)")
+    q = st.text_input("Filter (scheme, type, description)", key="tx_filter")
     if q:
         mask = tx.apply(lambda r: q.lower() in " ".join(map(str, r.values)).lower(), axis=1)
         tx = tx[mask]
-    st.dataframe(tx, hide_index=True, width="stretch", height=600)
+    txf = tx.copy()
+    txf["Amount"] = txf["Amount"].map(lambda v: inr(v, 2))
+    txf["NAV"] = txf["NAV"].map(lambda v: inr(v, 4))
+    st.dataframe(txf, hide_index=True, width="stretch", height=600, alt="Every parsed transaction")
 
-with tabs[8]:
+with T["Data quality"]:
     rec = a.reconciliation
     bad = rec[~rec["Units match"]]
     st.markdown(f"**Units reconcile with CAS closing balances:** {len(rec) - len(bad)} of {len(rec)} holdings")
     if len(bad):
-        st.dataframe(bad, hide_index=True, width="stretch")
-    st.dataframe(rec, hide_index=True, width="stretch")
+        st.dataframe(bad, hide_index=True, width="stretch", alt="Holdings whose units don't match the CAS")
+    st.dataframe(rec, hide_index=True, width="stretch", alt="Units from transactions against CAS closing balances")
     if nav_errors:
         st.warning("NAV download problems (cached data used where available):\n\n" +
                    "\n".join(f"- AMFI {k}: {v}" for k, v in nav_errors.items()))
     for w in a.warnings:
         st.warning(w)
 
-with tabs[9]:
-    st.markdown("Download the current selection (portfolios, period and benchmarks) as a report.")
-    c1, c2 = st.columns(2)
+with T["Reports"]:
+    st.markdown("Download the current selection (portfolios, period, benchmarks and any compared portfolio) "
+                "as a report. The file is built when you click.")
     stamp = f"{a.label.replace(' + ', '_').replace(' ', '')}_{a.start:%Y%m}-{a.end:%Y%m}"
-    if c1.button("Build PDF"):
-        c1.download_button("⬇ Download PDF", build_pdf(a), f"Portfolio_{stamp}.pdf", "application/pdf")
-    if c2.button("Build Excel"):
-        c2.download_button("⬇ Download Excel", build_excel(a), f"Portfolio_{stamp}.xlsx",
-                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    with st.container(horizontal=True):
+        st.download_button("Download PDF", lambda: build_pdf(a), f"Portfolio_{stamp}.pdf", "application/pdf",
+                           icon=":material/download:")
+        st.download_button("Download Excel", lambda: build_excel(a), f"Portfolio_{stamp}.xlsx",
+                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                           icon=":material/download:")
