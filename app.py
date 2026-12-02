@@ -78,21 +78,28 @@ def heatmap_html(tbl: pd.DataFrame, start: pd.Timestamp) -> str:
 settings = store.load_settings()
 st.sidebar.title("📈 Portfolio Analysis")
 
-with st.sidebar.expander("① Upload CAS statements", expanded=not store.list_statements()):
+_stored = store.list_statements()
+with st.sidebar.expander("① Add / update CAS statements" if _stored else "① Upload CAS statements",
+                         expanded=not _stored):
     st.caption("Detailed CAS PDF from CAMS or KFintech (camsonline.com → Statements → CAS). "
-               "Upload yours, your spouse's, HUF… Uploading a newer statement adds its new transactions.")
+               "Statements are kept on this computer (`data/`), so you only upload once. "
+               "To update, upload a newer CAS: it replaces older records for the dates it covers, "
+               "and older statements it fully covers are archived.")
     files = st.file_uploader("CAS PDF(s)", type=["pdf"], accept_multiple_files=True)
     pwd = st.text_input("PDF password (if any)", type="password")
     if st.button("Add statements", disabled=not files, type="primary"):
         for f in files:
             try:
                 stmt = parse_cas(f.getvalue(), pwd, f.name)
-                store.save_statement(stmt)
+                res = store.add_statement(stmt, f.getvalue())
                 for p in stmt["pans"]:
                     if p not in settings["pan_alias"]:
                         settings["pan_alias"][p] = (stmt["investor_name"] or p).title() if len(stmt["pans"]) == 1 else p
                 store.save_settings(settings)
-                st.success(f"{f.name}: {len(stmt['schemes'])} schemes, {stmt['period_from']} → {stmt['period_to']}")
+                st.success(f"{f.name}: {'re-imported' if res['duplicate'] else 'added'}, {len(stmt['schemes'])} "
+                           f"schemes, {stmt['period_from']} → {stmt['period_to']}")
+                if res["archived"]:
+                    st.info("Archived older statement(s) now fully covered: " + ", ".join(res["archived"]))
                 for w in stmt["warnings"]:
                     st.warning(w)
             except CASError as e:
@@ -106,8 +113,9 @@ if not stmts:
             "(saved under the `data/` folder).")
     st.stop()
 
-with st.sidebar.expander(f"Stored statements ({len(stmts)})"):
-    for s in stmts:
+_upto = max((s["period_to"] or "") for s in stmts)
+with st.sidebar.expander(f"Stored statements ({len(stmts)}) · data up to {_upto}"):
+    for s in sorted(stmts, key=lambda s: s["period_to"] or "", reverse=True):
         c1, c2 = st.columns([5, 1])
         c1.markdown(f"**{s['source_file']}**  \n{s['investor_name']} · {s['period_from']} → {s['period_to']}  \n"
                     f"PANs: {', '.join(s['pans'])}")

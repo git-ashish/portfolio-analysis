@@ -28,9 +28,12 @@ After that it is cached and refreshed every 12 hours.
 
 ## Using it
 
-1. **Upload** one or more *detailed* CAS PDFs in the sidebar. You can add yours, your spouse's, an HUF's,
-   or a newer download of the same statement. Duplicate transactions are removed automatically.
-   Enter the PDF password if the file has one.
+1. **Upload** one or more *detailed* CAS PDFs in the sidebar. You can add yours, your spouse's or an HUF's.
+   Enter the PDF password if the file has one. Statements are stored locally (`data/statements/`, the
+   parsed data plus the original PDF), so you upload each one only once.
+   **To update**, upload a newer CAS. For each holding it lists, the newest statement wins for its whole
+   date range, so corrections and reversals replace the older records. Older statements that the new one
+   fully covers are moved to `data/archive/`.
 2. **Name** each PAN (for example Me, Me HUF, Spouse) under *Portfolio names*.
 3. **Choose portfolio(s)**: one, several, or **All**. The selected portfolios are combined.
 4. **Choose the period.** The default start is 2017-01-01. The value held the day before the start
@@ -126,7 +129,7 @@ python -m pfa report --start 2017-01-01 --portfolio Me "Me HUF" --benchmark "Nif
 ```
 app.py               Streamlit UI
 pfa/cas.py           CAS PDF -> normalised statement
-pfa/store.py         local storage, settings, merging several statements
+pfa/store.py         local storage (statements, PDFs, archive), settings, newest-wins merging
 pfa/nav.py           NAV history (mfapi.in) with cache
 pfa/engine.py        daily units / NAV / value / cash-flow panels
 pfa/metrics.py       TWR, XIRR, monthly table, drawdown, rolling, holdings, reconciliation

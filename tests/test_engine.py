@@ -170,3 +170,48 @@ def test_blend_follows_source(monkeypatch):
     assert s_tri.iloc[-1] / s_tri.iloc[0] == pytest.approx(
         np.prod(1 + 0.5 * tri.pct_change().fillna(0) + 0.5 * cash.pct_change().fillna(0)))
     assert s_tri.iloc[-1] != pytest.approx(s_fund.iloc[-1])
+
+
+def _ranged(sid, schemes, frm, to):
+    return dict(_stmt(sid, schemes, to), period_from=frm)
+
+
+def test_newer_statement_replaces_overlapping_records():
+    old = _ranged("old", [_holding("AAAAA1111A", "F1", "INFA", "1",
+                                   [_t("2021-01-05", "PURCHASE", 1000, 10, 100, 10),
+                                    _t("2022-06-01", "PURCHASE", 500, 5.0, 100, 15)], 15)],
+                  "2021-01-01", "2022-12-31")
+    # newer CAS from 2022: the 2022 purchase was later corrected to 4.9 units
+    new = _ranged("new", [_holding("AAAAA1111A", "F1", "INFA", "1",
+                                   [_t("2022-06-01", "PURCHASE", 500, 4.9, 102.04, 14.9),
+                                    _t("2023-03-01", "PURCHASE", 100, 1.0, 100, 15.9)], 15.9)],
+                  "2022-01-01", "2023-12-31")
+    h, = merge_statements([new, old])["holdings"]
+    assert [t["units"] for t in h["transactions"]] == [10, 4.9, 1.0]
+    assert h["units_now"] == pytest.approx(15.9)
+
+
+def test_newer_statement_keeps_holdings_it_does_not_list():
+    a = _holding("AAAAA1111A", "F1", "INFA", "1", [_t("2021-02-01", "PURCHASE", 100, 1, 100, 1)], 1)
+    b = _holding("AAAAA1111A", "F2", "INFB", "2", [_t("2021-03-01", "PURCHASE", 100, 1, 100, 1)], 1)
+    old = _ranged("old", [a, b], "2021-01-01", "2021-12-31")
+    new = _ranged("new", [a], "2021-01-01", "2022-12-31")   # F2 absent, e.g. a single-registrar CAS
+    merged = merge_statements([old, new])["holdings"]
+    assert sorted(h["folio"] for h in merged) == ["F1", "F2"]
+    assert all(len(h["transactions"]) == 1 for h in merged)
+
+
+def test_add_statement_archives_fully_covered(tmp_path, monkeypatch):
+    from pfa import store
+    monkeypatch.setenv("PFA_DATA_DIR", str(tmp_path))
+    h = _holding("AAAAA1111A", "F1", "INFA", "1", [], 0)
+    old = _ranged("old", [h], "2021-01-01", "2022-12-31")
+    other = _ranged("other", [_holding("AAAAA1111A", "F9", "INFZ", "9", [], 0)], "2021-01-01", "2022-12-31")
+    store.add_statement(old, b"%PDF-old")
+    store.add_statement(other)
+    res = store.add_statement(_ranged("new", [h], "2020-01-01", "2023-12-31"), b"%PDF-new")
+    assert res == {"duplicate": False, "archived": ["old"]}
+    assert sorted(s["id"] for s in store.list_statements()) == ["new", "other"]
+    assert (tmp_path / "archive" / "pdf" / "old.pdf").read_bytes() == b"%PDF-old"
+    assert (tmp_path / "statements" / "pdf" / "new.pdf").exists()
+    assert store.add_statement(_ranged("new", [h], "2020-01-01", "2023-12-31"))["duplicate"]

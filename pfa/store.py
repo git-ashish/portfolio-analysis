@@ -35,10 +35,47 @@ def list_statements() -> list[dict[str, Any]]:
     return sorted(out, key=lambda s: (s.get("period_to") or "", s.get("parsed_at") or ""))
 
 
+def _pdf_path(stmt_id: str, folder: str = "statements") -> Path:
+    p = data_dir() / folder / "pdf"
+    p.mkdir(parents=True, exist_ok=True)
+    return p / f"{stmt_id}.pdf"
+
+
 def delete_statement(stmt_id: str) -> None:
-    p = data_dir() / "statements" / f"{stmt_id}.json"
-    if p.exists():
-        p.unlink()
+    for p in (data_dir() / "statements" / f"{stmt_id}.json", _pdf_path(stmt_id)):
+        p.unlink(missing_ok=True)
+
+
+def _hkey(sc: dict) -> tuple:
+    return (sc["pan"], sc["folio"], sc["isin"] or sc["scheme"])
+
+
+def superseded_by(new: dict, old: dict) -> bool:
+    """True when `new` covers `old` completely: same or later end, same or earlier start, every holding."""
+    if new["id"] == old["id"] or not (new.get("period_from") and old.get("period_from")):
+        return False
+    return (new["period_from"] <= old["period_from"] and (new.get("period_to") or "") >= (old.get("period_to") or "")
+            and {_hkey(s) for s in old["schemes"]} <= {_hkey(s) for s in new["schemes"]})
+
+
+def add_statement(stmt: dict[str, Any], raw: bytes | None = None) -> dict[str, Any]:
+    """Store a parsed statement (and its original PDF). Older statements it fully covers are moved to
+    data/archive/ since they no longer add anything. Returns {"duplicate": bool, "archived": [names]}."""
+    existing = list_statements()
+    duplicate = any(s["id"] == stmt["id"] for s in existing)
+    save_statement(stmt)
+    if raw is not None:
+        _pdf_path(stmt["id"]).write_bytes(raw)
+    archived = []
+    arch = data_dir() / "archive"
+    for old in existing:
+        if superseded_by(stmt, old):
+            arch.mkdir(exist_ok=True)
+            (data_dir() / "statements" / f"{old['id']}.json").replace(arch / f"{old['id']}.json")
+            if _pdf_path(old["id"]).exists():
+                _pdf_path(old["id"]).replace(_pdf_path(old["id"], "archive"))
+            archived.append(old.get("source_file") or old["id"])
+    return {"duplicate": duplicate, "archived": archived}
 
 
 # ---------------- settings (PAN aliases etc.) ----------------
@@ -63,15 +100,27 @@ def _tkey(t):
 def merge_statements(statements: list[dict[str, Any]]) -> dict[str, Any]:
     """Combine statements (yours, your spouse's, newer + older copies) into one holding list.
 
-    A holding is identified by (PAN, folio, ISIN). Transactions that appear in more than one
-    statement are de-duplicated; the latest statement's valuation is kept.
+    A holding is identified by (PAN, folio, ISIN). For each holding the newest statement that lists it
+    wins over its whole period: older statements only contribute transactions dated outside the periods
+    of newer statements containing that holding (so corrections and reversals in a newer CAS replace
+    the old records). Remaining exact duplicates are dropped; the latest valuation is kept.
     """
     holdings: dict[tuple, dict] = {}
     warnings: list[str] = []
-    for st in sorted(statements, key=lambda s: s.get("period_to") or ""):
+    stmts = sorted(statements, key=lambda s: (s.get("period_to") or "", s.get("parsed_at") or ""))
+    covered: dict[tuple, list[tuple[str, str]]] = {}   # holding -> periods of statements newer than current
+    for i in range(len(stmts) - 1, -1, -1):            # walk newest -> oldest to collect coverage
+        st = stmts[i]
+        st["_cover"] = {k: list(v) for k, v in covered.items()}
+        if st.get("period_from") and st.get("period_to"):
+            for sc in st["schemes"]:
+                covered.setdefault(_hkey(sc), []).append((st["period_from"], st["period_to"]))
+    for st in stmts:
+        cover_all = st.pop("_cover")
         warnings += [f"[{st.get('source_file')}] {w}" for w in st.get("warnings", [])]
         for sc in st["schemes"]:
-            key = (sc["pan"], sc["folio"], sc["isin"] or sc["scheme"])
+            key = _hkey(sc)
+            cover = cover_all.get(key, [])
             h = holdings.get(key)
             if h is None:
                 h = {k: v for k, v in sc.items() if k != "transactions"}
@@ -87,6 +136,8 @@ def merge_statements(statements: list[dict[str, Any]]) -> dict[str, Any]:
                 if st["period_from"] < h["first_period_from"]:
                     h["first_period_from"], h["opening_units"] = st["period_from"], sc["open"]
             for i, t in enumerate(sc["transactions"]):
+                if any(lo <= t["date"] <= hi for lo, hi in cover):
+                    continue                            # a newer statement owns this date
                 k = _tkey(t)
                 if k in h["_seen"]:
                     continue

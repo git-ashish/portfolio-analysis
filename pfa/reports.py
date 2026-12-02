@@ -189,7 +189,7 @@ def build_pdf(a: Analysis) -> bytes:
 
 METHOD_NOTES = """\
 • Transactions come from the detailed CAMS / KFintech CAS PDFs you uploaded (parsed with the open-source casparser library).
-   Several statements (e.g. spouse, HUF, a newer download) are merged; duplicate transactions are removed.
+   Several statements (e.g. spouse, HUF, a newer download) are merged; for each holding the newest statement's records win for the dates it covers.
 • Every holding is valued daily: units held at end of day x AMFI NAV (mfapi.in). Holidays carry the last NAV forward.
    If no NAV history exists for a scheme, NAVs printed in the CAS are used step-wise (flagged under Warnings).
 • Daily return = (value today - net external cash flow today) / value yesterday - 1. Cash flow = purchase amount + stamp duty

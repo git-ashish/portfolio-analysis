@@ -37,10 +37,13 @@ def main(argv=None):
         s = store.load_settings()
         for f in args.files:
             st = parse_cas(f, args.password)
-            store.save_statement(st)
+            res = store.add_statement(st, Path(f).read_bytes())
             for p in st["pans"]:
                 s["pan_alias"].setdefault(p, (st["investor_name"] or p).title() if len(st["pans"]) == 1 else p)
-            print(f"added {f}: {len(st['schemes'])} schemes, PANs {st['pans']}")
+            print(f"{'re-imported' if res['duplicate'] else 'added'} {f}: {len(st['schemes'])} schemes, "
+                  f"{st['period_from']}..{st['period_to']}")
+            for a in res["archived"]:
+                print("  archived (fully covered by this one):", a)
             for w in st["warnings"]:
                 print("  warning:", w)
         store.save_settings(s)
