@@ -16,7 +16,9 @@ import requests
 
 from .store import data_dir
 
-URL = "https://www.niftyindices.com/Backpage.aspx/getTotalReturnIndexString"
+# The site moved this endpoint once (Backpage.aspx/... -> BackPage/...); try both.
+URLS = ("https://www.niftyindices.com/BackPage/getTotalReturnIndexString",
+        "https://www.niftyindices.com/Backpage.aspx/getTotalReturnIndexString")
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/124.0 Safari/537.36",
@@ -52,11 +54,13 @@ def _cache_path(index_name: str):
     return p / ("tri_" + "".join(c if c.isalnum() else "_" for c in index_name) + ".csv")
 
 
-def parse_response(payload: dict | str) -> pd.Series:
-    """The endpoint returns {"d": "<json string of rows>"}; each row has Date + TotalReturnsIndex."""
+def parse_response(payload: dict | list | str) -> pd.Series:
+    """Rows of Date + TotalReturnsIndex, as a bare list (current site) or {"d": rows / json string} (older)."""
     if isinstance(payload, str):
-        payload = json.loads(payload)
-    rows = payload.get("d", payload)
+        if payload.lstrip().startswith("<"):
+            raise TRIError("site returned HTML instead of data")
+        payload = json.loads(payload) if payload.strip() else []
+    rows = payload.get("d", []) if isinstance(payload, dict) else payload
     if isinstance(rows, str):
         rows = json.loads(rows) if rows.strip() else []
     out = {}
@@ -80,10 +84,16 @@ def parse_response(payload: dict | str) -> pd.Series:
 def _fetch_range(session: requests.Session, index_name: str, start: date, end: date) -> pd.Series:
     cinfo = {"name": index_name, "startDate": start.strftime("%d-%b-%Y"),
              "endDate": end.strftime("%d-%b-%Y"), "indexName": index_name}
-    body = {"cinfo": json.dumps(cinfo).replace('"', "'")}
-    r = session.post(URL, headers=HEADERS, data=json.dumps(body), timeout=30)
-    r.raise_for_status()
-    return parse_response(r.json())
+    body = json.dumps({"cinfo": json.dumps(cinfo).replace('"', "'")})
+    err = None
+    for url in URLS:
+        try:
+            r = session.post(url, headers=HEADERS, data=body, timeout=30)
+            r.raise_for_status()
+            return parse_response(r.text)
+        except (requests.RequestException, ValueError, TRIError) as e:
+            err = e
+    raise TRIError(str(err))
 
 
 def fetch_tri(index_name: str, start: date = date(2005, 1, 1), end: date | None = None,
@@ -100,6 +110,9 @@ def fetch_tri(index_name: str, start: date = date(2005, 1, 1), end: date | None 
             return cached
     if offline:
         raise TRIError("offline and not cached")
+    failed = path.with_suffix(".failed")
+    if not len(cached) and failed.exists() and time.time() - failed.stat().st_mtime < 3600:
+        raise TRIError(failed.read_text() or "download failed recently; retrying within an hour")
     session = requests.Session()
     try:
         session.get("https://www.niftyindices.com/reports/historical-data", headers=HEADERS, timeout=30)
@@ -115,7 +128,7 @@ def fetch_tri(index_name: str, start: date = date(2005, 1, 1), end: date | None 
     errors = []
     for lo, hi in ranges:
         y = lo
-        while y <= hi:
+        while y <= hi and len(errors) < 3:
             z = min(date(y.year, 12, 31), hi)
             try:
                 s = _fetch_range(session, index_name, y, z)
@@ -127,7 +140,10 @@ def fetch_tri(index_name: str, start: date = date(2005, 1, 1), end: date | None 
             time.sleep(0.3)
     allp = [p for p in parts if len(p)]
     if not allp:
-        raise TRIError("niftyindices.com returned no data" + (f" ({errors[0]})" if errors else ""))
+        msg = "niftyindices.com returned no data" + (f" ({errors[0]})" if errors else "")
+        failed.write_text(msg)
+        raise TRIError(msg)
+    failed.unlink(missing_ok=True)
     s = pd.concat(allp).sort_index()
     s = s[~s.index.duplicated(keep="last")]
     s.rename("value").to_csv(path, index_label="date")

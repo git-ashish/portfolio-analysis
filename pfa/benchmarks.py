@@ -107,12 +107,17 @@ def series_for(name: str, navs: NavStore, source: str = "auto", offline: bool = 
     elif name.endswith(" [Fund]"):
         name, source = name[:-7], "fund"
     if name.startswith("blend:"):
-        parts = [p.split("=") for p in name[6:].split(",") if "=" in p]
-        comps = [(series_for(n.strip(), navs, source, offline)[0], float(w)) for n, w in parts]
+        parts = [(n.strip(), float(w)) for n, w in (p.split("=", 1) for p in name[6:].split(",") if "=" in p)]
+        comps = []
+        for n, w in parts:
+            # "TRI" for a blend means TRI where one exists; Gold, Liquid, Nasdaq etc. use their fund
+            src = "fund" if source == "tri" and n not in TRI_NAMES and not n.endswith("]") else source
+            comps.append((series_for(n, navs, src, offline)[0], w))
         start = max(s.index[0] for s, _ in comps)
         idx = sorted(set().union(*[set(s.index[s.index >= start]) for s, _ in comps]))
         rets = sum(w * s.reindex(idx).ffill().pct_change().fillna(0) for s, w in comps)
-        return (1 + rets).cumprod() * 100, "Blend: " + ", ".join(f"{n.strip()} {float(w):.0%}" for n, w in parts)
+        tag = {"tri": " (TRI)", "fund": " (index funds)"}.get(source, "")
+        return (1 + rets).cumprod() * 100, f"Blend{tag}: " + ", ".join(f"{n} {w:.0%}" for n, w in parts)
     if name.startswith("amfi:"):
         code = name[5:]
         meta = navs.meta(code)

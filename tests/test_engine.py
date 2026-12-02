@@ -137,3 +137,36 @@ def test_tri_parse_and_splice():
     sp = splice(s, proxy)
     assert sp.index[-1] == pd.Timestamp("2020-01-05")
     assert sp.iloc[-1] == pytest.approx(1010 * 51.51 / 50.5)
+
+
+def test_tri_parse_bare_list_and_html():
+    from pfa.niftyindices import TRIError
+    rows = [{"Index Name": "Nifty 50", "Date": "03 Jan 2020", "TotalReturnsIndex": "110", "NTR_Value": "-"},
+            {"Index Name": "Nifty 50", "Date": "02 Jan 2020", "TotalReturnsIndex": "100", "NTR_Value": "-"}]
+    assert list(parse_response(json.dumps(rows)).values) == [100.0, 110.0]
+    assert parse_response("[]").empty
+    with pytest.raises(TRIError):
+        parse_response("<!DOCTYPE html><html></html>")
+
+
+def test_blend_follows_source(monkeypatch):
+    import pfa.niftyindices as N
+    from pfa.benchmarks import series_for
+    idx = pd.bdate_range("2020-01-01", periods=5)
+    tri = pd.Series([100, 102, 104, 106, 108.0], index=idx)
+    fund = pd.Series([10, 10.1, 10.2, 10.3, 10.4], index=idx)
+    cash = pd.Series([1, 1.001, 1.002, 1.003, 1.004], index=idx)
+
+    class Navs:
+        offline = True
+        def history(self, code):
+            return cash if code == "118364" else fund
+
+    monkeypatch.setattr(N, "fetch_tri", lambda *a, **k: tri)
+    name = "blend:Nifty 50=0.5,Liquid (cash)=0.5"
+    s_tri, d_tri = series_for(name + " [TRI]", Navs())
+    s_fund, d_fund = series_for(name + " [Fund]", Navs())
+    assert d_tri.startswith("Blend (TRI)") and d_fund.startswith("Blend (index funds)")
+    assert s_tri.iloc[-1] / s_tri.iloc[0] == pytest.approx(
+        np.prod(1 + 0.5 * tri.pct_change().fillna(0) + 0.5 * cash.pct_change().fillna(0)))
+    assert s_tri.iloc[-1] != pytest.approx(s_fund.iloc[-1])

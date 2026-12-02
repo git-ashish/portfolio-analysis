@@ -86,7 +86,9 @@ def analyze(panel: Panel, investors: list[str] | None, start=None, end=None,
             continue
         res = M.benchmark(df, s)
         stats = compare_stats(res["port_m"], res["bench_m"])
-        key = src.replace("Blend: ", "Blend ") if name.startswith("blend:") else name
+        if "TRI download failed" in src:
+            a.warnings.append(f"Benchmark {name}: niftyindices.com TRI unavailable, using the index fund instead.")
+        key = src.split(":", 1)[0] + " " + src.split(":", 1)[1].strip() if name.startswith("blend:") else name
         a.benchmarks[key] = {"result": res, "stats": stats, "source": src}
     return a
 

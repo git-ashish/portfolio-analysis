@@ -71,7 +71,7 @@ After that it is cached and refreshed every 12 hours.
 |---|---|---|
 | Transactions | Your CAS PDFs, parsed with [casparser](https://github.com/codereverser/casparser) | Detailed CAS only |
 | Fund NAV history | [mfapi.in](https://www.mfapi.in/) (AMFI data) | Cached in `data/nav_cache/` |
-| Index total return (TRI) | niftyindices.com (the site's own data endpoint) | Downloaded in yearly chunks, cached in `data/benchmarks/`. Best effort: if the site blocks or changes, the app falls back automatically |
+| Index total return (TRI) | niftyindices.com (`/BackPage/getTotalReturnIndexString`, the endpoint its Historical Data page uses) | Downloaded in yearly chunks, cached in `data/benchmarks/`. Best effort: if the site blocks or changes, the app falls back to the index fund and shows a warning |
 | Index proxy | A direct-plan index fund's NAV via mfapi.in | ≈ TRI minus ~0.1–0.4% p.a. expenses |
 | Manual TRI | CSV from niftyindices.com → Reports → Historical Data → Total Return Index | Import in the sidebar |
 
@@ -102,7 +102,9 @@ If mfapi.in is unreachable, `tools/seed_nav_cache.py` can fill the NAV cache fro
 | Gold | HDFC Gold ETF FoF (119132) | 2013 | – |
 | Liquid (cash) | Bandhan Liquid Fund (118364) | 2013 | – |
 
-* **Blends:** enter weights such as `Nifty 500=0.65, Liquid (cash)=0.35`. Blends are rebalanced daily.
+* **Blends:** enter weights such as `Nifty 500=0.65, Liquid (cash)=0.35`. Blends are rebalanced daily and follow
+  the data source choice (with *Both side by side* you get a TRI blend and an index-fund blend). With TRI, components
+  that have no TRI (Gold, Liquid, Nasdaq) use their fund.
 * **Any fund:** enter its AMFI code.
 * **Comparison window:** a comparison starts on the first date both your portfolio and the benchmark have data.
 

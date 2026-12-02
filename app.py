@@ -161,7 +161,8 @@ src_label = st.sidebar.radio("Index data", ["Auto (TRI, else index fund)", "TRI 
                              help="TRI = total return index downloaded from niftyindices.com. "
                                   "Index fund = a direct-plan index fund's NAV (≈ TRI minus expenses).")
 blend = st.sidebar.text_input("Blend (optional)", placeholder="Nifty 500=0.65, Liquid (cash)=0.35",
-                              help="Weights of listed benchmarks, rebalanced daily.")
+                              help="Weights of listed benchmarks, rebalanced daily. Follows the Index data choice; "
+                                   "with TRI, components without a TRI (Gold, Liquid, Nasdaq) use their fund.")
 custom = st.sidebar.text_input("Any fund by AMFI code (optional)", placeholder="e.g. 122639")
 names = []
 for b in bsel:
@@ -174,7 +175,15 @@ for b in bsel:
     else:
         names.append(b)
 if blend.strip():
-    names.append("blend:" + blend.replace(" =", "=").strip())
+    bl = "blend:" + ",".join(x.strip() for x in blend.replace(" =", "=").split(","))
+    if src_label.startswith("Both"):
+        names += [f"{bl} [TRI]", f"{bl} [Fund]"]
+    elif src_label == "TRI only":
+        names.append(f"{bl} [TRI]")
+    elif src_label == "Index fund only":
+        names.append(f"{bl} [Fund]")
+    else:
+        names.append(bl)
 if custom.strip():
     names.append(f"amfi:{custom.strip()}")
 
