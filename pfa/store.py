@@ -2,9 +2,13 @@
 
 Everything lives under a data directory (default ./data, override with PFA_DATA_DIR)
 which is git-ignored: your statements never leave your machine.
+
+The public demo (PFA_DEMO=1) uses SessionStore instead: statements and settings live in one browser
+session's memory and are never written to disk, so visitors can't see each other's data.
 """
 from __future__ import annotations
 
+import copy
 import json
 import os
 from pathlib import Path
@@ -79,16 +83,56 @@ def add_statement(stmt: dict[str, Any], raw: bytes | None = None) -> dict[str, A
 
 
 # ---------------- settings (PAN aliases etc.) ----------------
-def load_settings() -> dict[str, Any]:
-    p = data_dir() / "settings.json"
-    if p.exists():
-        return json.loads(p.read_text())
+def default_settings() -> dict[str, Any]:
     return {"pan_alias": {}, "start_date": "2017-01-01", "benchmark_amfi": "120716",
             "benchmark_name": "Nifty 50 (UTI Nifty 50 Index Fund - Direct)", "risk_free": 0.065}
 
 
+def load_settings() -> dict[str, Any]:
+    p = data_dir() / "settings.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    return default_settings()
+
+
 def save_settings(s: dict[str, Any]) -> None:
     (data_dir() / "settings.json").write_text(json.dumps(s, indent=1))
+
+
+# ---------------- in-memory store for the public demo ----------------
+class SessionStore:
+    """Same interface as this module's statement / settings functions, kept in a dict owned by one session
+    (st.session_state in the app). Nothing touches the disk; the original PDF is never kept. Returns and
+    stores copies, so callers can't change the stored data by accident."""
+
+    def __init__(self, state: dict, seed: list[dict[str, Any]] | None = None,
+                 seed_settings: dict[str, Any] | None = None):
+        if "pfa_statements" not in state:
+            state["pfa_statements"] = {s["id"]: copy.deepcopy(s) for s in seed or []}
+            state["pfa_settings"] = copy.deepcopy(seed_settings or default_settings())
+        self.state = state
+
+    def list_statements(self) -> list[dict[str, Any]]:
+        out = copy.deepcopy(list(self.state["pfa_statements"].values()))
+        return sorted(out, key=lambda s: (s.get("period_to") or "", s.get("parsed_at") or ""))
+
+    def add_statement(self, stmt: dict[str, Any], raw: bytes | None = None) -> dict[str, Any]:
+        stored = self.state["pfa_statements"]
+        duplicate = stmt["id"] in stored
+        old = [s for s in stored.values() if superseded_by(stmt, s)]
+        for s in old:                                   # fully covered: nothing left to add, drop it
+            del stored[s["id"]]
+        stored[stmt["id"]] = copy.deepcopy(stmt)
+        return {"duplicate": duplicate, "archived": [s.get("source_file") or s["id"] for s in old]}
+
+    def delete_statement(self, stmt_id: str) -> None:
+        self.state["pfa_statements"].pop(stmt_id, None)
+
+    def load_settings(self) -> dict[str, Any]:
+        return copy.deepcopy(self.state["pfa_settings"])
+
+    def save_settings(self, s: dict[str, Any]) -> None:
+        self.state["pfa_settings"] = copy.deepcopy(s)
 
 
 # ---------------- merging ----------------

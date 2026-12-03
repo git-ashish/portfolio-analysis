@@ -1,0 +1,7383 @@
+{
+ "note": "Made-up demo portfolio; regenerate with tools/make_demo_data.py",
+ "generated": "2026-12-03",
+ "statements": [
+  {
+   "id": "sample00000000001",
+   "source_file": "Sample CAS A (made up).pdf",
+   "period_from": "2018-01-01",
+   "period_to": "2026-12-02",
+   "investor_name": "Sample Investor A",
+   "email": null,
+   "file_type": "CAMS",
+   "parsed_at": "2026-12-03T10:22:49",
+   "schemes": [
+    {
+     "pan": "DEMOA0001A",
+     "folio": "90000/01",
+     "amc": "UTI Mutual Fund",
+     "scheme": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+     "isin": "INF789F01XA0",
+     "amfi": "120716",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 15269.781,
+     "close_calculated": 15269.781,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 180.8462,
+      "value": 2761481.87,
+      "cost": 1604942.25
+     },
+     "transactions": [
+      {
+       "date": "2018-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 1",
+       "amount": 15000.0,
+       "units": 219.565,
+       "nav": 68.3168,
+       "balance": 219.565
+      },
+      {
+       "date": "2018-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 2",
+       "amount": 15000.0,
+       "units": 217.365,
+       "nav": 69.0082,
+       "balance": 436.93
+      },
+      {
+       "date": "2018-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 3",
+       "amount": 15000.0,
+       "units": 223.481,
+       "nav": 67.1197,
+       "balance": 660.411
+      },
+      {
+       "date": "2018-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 4",
+       "amount": 15000.0,
+       "units": 223.882,
+       "nav": 66.9996,
+       "balance": 884.293
+      },
+      {
+       "date": "2018-05-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 5",
+       "amount": 15000.0,
+       "units": 215.749,
+       "nav": 69.5251,
+       "balance": 1100.042
+      },
+      {
+       "date": "2018-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 6",
+       "amount": 15000.0,
+       "units": 217.81,
+       "nav": 68.8674,
+       "balance": 1317.852
+      },
+      {
+       "date": "2018-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 7",
+       "amount": 15000.0,
+       "units": 214.139,
+       "nav": 70.0479,
+       "balance": 1531.991
+      },
+      {
+       "date": "2018-08-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 8",
+       "amount": 15000.0,
+       "units": 201.883,
+       "nav": 74.3003,
+       "balance": 1733.874
+      },
+      {
+       "date": "2018-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 9",
+       "amount": 15000.0,
+       "units": 200.085,
+       "nav": 74.9682,
+       "balance": 1933.959
+      },
+      {
+       "date": "2018-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 10",
+       "amount": 15000.0,
+       "units": 222.425,
+       "nav": 67.4384,
+       "balance": 2156.384
+      },
+      {
+       "date": "2018-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 11",
+       "amount": 15000.0,
+       "units": 217.826,
+       "nav": 68.8622,
+       "balance": 2374.21
+      },
+      {
+       "date": "2018-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 12",
+       "amount": 15000.0,
+       "units": 212.628,
+       "nav": 70.5457,
+       "balance": 2586.838
+      },
+      {
+       "date": "2019-01-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 13",
+       "amount": 15000.0,
+       "units": 212.765,
+       "nav": 70.5003,
+       "balance": 2799.603
+      },
+      {
+       "date": "2019-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 14",
+       "amount": 15000.0,
+       "units": 209.541,
+       "nav": 71.585,
+       "balance": 3009.144
+      },
+      {
+       "date": "2019-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 15",
+       "amount": 15000.0,
+       "units": 208.269,
+       "nav": 72.0221,
+       "balance": 3217.413
+      },
+      {
+       "date": "2019-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 16",
+       "amount": 15000.0,
+       "units": 196.03,
+       "nav": 76.519,
+       "balance": 3413.443
+      },
+      {
+       "date": "2019-05-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 17",
+       "amount": 15000.0,
+       "units": 197.189,
+       "nav": 76.0692,
+       "balance": 3610.632
+      },
+      {
+       "date": "2019-06-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 18",
+       "amount": 15000.0,
+       "units": 192.782,
+       "nav": 77.808,
+       "balance": 3803.414
+      },
+      {
+       "date": "2019-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 19",
+       "amount": 15000.0,
+       "units": 192.949,
+       "nav": 77.7409,
+       "balance": 3996.363
+      },
+      {
+       "date": "2019-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 20",
+       "amount": 15000.0,
+       "units": 209.143,
+       "nav": 71.7214,
+       "balance": 4205.506
+      },
+      {
+       "date": "2019-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 21",
+       "amount": 15000.0,
+       "units": 209.161,
+       "nav": 71.7151,
+       "balance": 4414.667
+      },
+      {
+       "date": "2019-10-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 22",
+       "amount": 15000.0,
+       "units": 203.958,
+       "nav": 73.5444,
+       "balance": 4618.625
+      },
+      {
+       "date": "2019-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 23",
+       "amount": 15000.0,
+       "units": 190.098,
+       "nav": 78.9067,
+       "balance": 4808.723
+      },
+      {
+       "date": "2019-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 24",
+       "amount": 15000.0,
+       "units": 188.505,
+       "nav": 79.5736,
+       "balance": 4997.228
+      },
+      {
+       "date": "2020-01-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 25",
+       "amount": 15000.0,
+       "units": 188.913,
+       "nav": 79.4017,
+       "balance": 5186.141
+      },
+      {
+       "date": "2020-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 26",
+       "amount": 15000.0,
+       "units": 187.402,
+       "nav": 80.0417,
+       "balance": 5373.543
+      },
+      {
+       "date": "2020-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 27",
+       "amount": 15000.0,
+       "units": 200.849,
+       "nav": 74.6829,
+       "balance": 5574.392
+      },
+      {
+       "date": "2020-04-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 28",
+       "amount": 15000.0,
+       "units": 257.767,
+       "nav": 58.1921,
+       "balance": 5832.159
+      },
+      {
+       "date": "2020-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 29",
+       "amount": 15000.0,
+       "units": 246.187,
+       "nav": 60.9293,
+       "balance": 6078.346
+      },
+      {
+       "date": "2020-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 30",
+       "amount": 15000.0,
+       "units": 223.245,
+       "nav": 67.1907,
+       "balance": 6301.591
+      },
+      {
+       "date": "2020-07-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 31",
+       "amount": 14999.25,
+       "units": 210.204,
+       "nav": 71.3556,
+       "balance": 6511.795
+      },
+      {
+       "date": "2020-07-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 32",
+       "amount": 14999.25,
+       "units": 203.494,
+       "nav": 73.7085,
+       "balance": 6715.289
+      },
+      {
+       "date": "2020-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-09-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 33",
+       "amount": 14999.25,
+       "units": 198.738,
+       "nav": 75.4724,
+       "balance": 6914.027
+      },
+      {
+       "date": "2020-09-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 34",
+       "amount": 14999.25,
+       "units": 196.205,
+       "nav": 76.4469,
+       "balance": 7110.232
+      },
+      {
+       "date": "2020-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 35",
+       "amount": 14999.25,
+       "units": 185.844,
+       "nav": 80.7088,
+       "balance": 7296.076
+      },
+      {
+       "date": "2020-11-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-12-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 36",
+       "amount": 14999.25,
+       "units": 168.676,
+       "nav": 88.9234,
+       "balance": 7464.752
+      },
+      {
+       "date": "2020-12-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 37",
+       "amount": 14999.25,
+       "units": 158.637,
+       "nav": 94.551,
+       "balance": 7623.389
+      },
+      {
+       "date": "2021-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 38",
+       "amount": 14999.25,
+       "units": 150.914,
+       "nav": 99.3895,
+       "balance": 7774.303
+      },
+      {
+       "date": "2021-02-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 39",
+       "amount": 14999.25,
+       "units": 150.573,
+       "nav": 99.6147,
+       "balance": 7924.876
+      },
+      {
+       "date": "2021-03-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 40",
+       "amount": 14999.25,
+       "units": 153.595,
+       "nav": 97.6543,
+       "balance": 8078.471
+      },
+      {
+       "date": "2021-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 41",
+       "amount": 14999.25,
+       "units": 153.762,
+       "nav": 97.5482,
+       "balance": 8232.233
+      },
+      {
+       "date": "2021-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-06-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 42",
+       "amount": 14999.25,
+       "units": 142.445,
+       "nav": 105.2986,
+       "balance": 8374.678
+      },
+      {
+       "date": "2021-06-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 43",
+       "amount": 14999.25,
+       "units": 141.406,
+       "nav": 106.0723,
+       "balance": 8516.084
+      },
+      {
+       "date": "2021-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 44",
+       "amount": 14999.25,
+       "units": 137.194,
+       "nav": 109.3287,
+       "balance": 8653.278
+      },
+      {
+       "date": "2021-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-09-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 45",
+       "amount": 14999.25,
+       "units": 128.621,
+       "nav": 116.6162,
+       "balance": 8781.899
+      },
+      {
+       "date": "2021-09-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 46",
+       "amount": 14999.25,
+       "units": 125.379,
+       "nav": 119.6317,
+       "balance": 8907.278
+      },
+      {
+       "date": "2021-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-11-08",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 47",
+       "amount": 14999.25,
+       "units": 123.539,
+       "nav": 121.4129,
+       "balance": 9030.817
+      },
+      {
+       "date": "2021-11-08",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-12-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 48",
+       "amount": 14999.25,
+       "units": 131.937,
+       "nav": 113.685,
+       "balance": 9162.754
+      },
+      {
+       "date": "2021-12-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 49",
+       "amount": 14999.25,
+       "units": 124.47,
+       "nav": 120.5051,
+       "balance": 9287.224
+      },
+      {
+       "date": "2022-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-02-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 50",
+       "amount": 14999.25,
+       "units": 129.578,
+       "nav": 115.7549,
+       "balance": 9416.802
+      },
+      {
+       "date": "2022-02-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-03-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 51",
+       "amount": 14999.25,
+       "units": 140.429,
+       "nav": 106.8099,
+       "balance": 9557.231
+      },
+      {
+       "date": "2022-03-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 52",
+       "amount": 14999.25,
+       "units": 124.075,
+       "nav": 120.8889,
+       "balance": 9681.306
+      },
+      {
+       "date": "2022-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 53",
+       "amount": 14999.25,
+       "units": 133.536,
+       "nav": 112.3236,
+       "balance": 9814.842
+      },
+      {
+       "date": "2022-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 54",
+       "amount": 14999.25,
+       "units": 133.947,
+       "nav": 111.9786,
+       "balance": 9948.789
+      },
+      {
+       "date": "2022-06-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 55",
+       "amount": 14999.25,
+       "units": 140.14,
+       "nav": 107.0306,
+       "balance": 10088.929
+      },
+      {
+       "date": "2022-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 56",
+       "amount": 14999.25,
+       "units": 127.198,
+       "nav": 117.9205,
+       "balance": 10216.127
+      },
+      {
+       "date": "2022-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 57",
+       "amount": 14999.25,
+       "units": 125.065,
+       "nav": 119.9317,
+       "balance": 10341.192
+      },
+      {
+       "date": "2022-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-10-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 58",
+       "amount": 14999.25,
+       "units": 127.492,
+       "nav": 117.6482,
+       "balance": 10468.684
+      },
+      {
+       "date": "2022-10-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-11-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 59",
+       "amount": 14999.25,
+       "units": 121.261,
+       "nav": 123.6935,
+       "balance": 10589.945
+      },
+      {
+       "date": "2022-11-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 60",
+       "amount": 14999.25,
+       "units": 118.037,
+       "nav": 127.0721,
+       "balance": 10707.982
+      },
+      {
+       "date": "2022-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 61",
+       "amount": 14999.25,
+       "units": 122.711,
+       "nav": 122.2323,
+       "balance": 10830.693
+      },
+      {
+       "date": "2023-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-02-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 62",
+       "amount": 14999.25,
+       "units": 124.289,
+       "nav": 120.6809,
+       "balance": 10954.982
+      },
+      {
+       "date": "2023-02-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 63",
+       "amount": 14999.25,
+       "units": 124.585,
+       "nav": 120.3938,
+       "balance": 11079.567
+      },
+      {
+       "date": "2023-03-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 64",
+       "amount": 14999.25,
+       "units": 125.709,
+       "nav": 119.3172,
+       "balance": 11205.276
+      },
+      {
+       "date": "2023-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 65",
+       "amount": 14999.25,
+       "units": 122.122,
+       "nav": 122.8223,
+       "balance": 11327.398
+      },
+      {
+       "date": "2023-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 66",
+       "amount": 14999.25,
+       "units": 118.284,
+       "nav": 126.8074,
+       "balance": 11445.682
+      },
+      {
+       "date": "2023-06-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 67",
+       "amount": 14999.25,
+       "units": 113.327,
+       "nav": 132.3543,
+       "balance": 11559.009
+      },
+      {
+       "date": "2023-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-08-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 68",
+       "amount": 14999.25,
+       "units": 111.988,
+       "nav": 133.9367,
+       "balance": 11670.997
+      },
+      {
+       "date": "2023-08-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 69",
+       "amount": 14999.25,
+       "units": 111.946,
+       "nav": 133.9863,
+       "balance": 11782.943
+      },
+      {
+       "date": "2023-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 70",
+       "amount": 14999.25,
+       "units": 112.139,
+       "nav": 133.7559,
+       "balance": 11895.082
+      },
+      {
+       "date": "2023-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-11-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 71",
+       "amount": 14999.25,
+       "units": 112.764,
+       "nav": 133.014,
+       "balance": 12007.846
+      },
+      {
+       "date": "2023-11-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 72",
+       "amount": 14999.25,
+       "units": 104.963,
+       "nav": 142.9009,
+       "balance": 12112.809
+      },
+      {
+       "date": "2023-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 73",
+       "amount": 14999.25,
+       "units": 100.846,
+       "nav": 148.7348,
+       "balance": 12213.655
+      },
+      {
+       "date": "2024-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 74",
+       "amount": 14999.25,
+       "units": 100.536,
+       "nav": 149.1923,
+       "balance": 12314.191
+      },
+      {
+       "date": "2024-02-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 75",
+       "amount": 14999.25,
+       "units": 97.796,
+       "nav": 153.3725,
+       "balance": 12411.987
+      },
+      {
+       "date": "2024-03-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 76",
+       "amount": 14999.25,
+       "units": 97.141,
+       "nav": 154.4066,
+       "balance": 12509.128
+      },
+      {
+       "date": "2024-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-05-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 77",
+       "amount": 14999.25,
+       "units": 97.462,
+       "nav": 153.8979,
+       "balance": 12606.59
+      },
+      {
+       "date": "2024-05-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 78",
+       "amount": 14999.25,
+       "units": 96.314,
+       "nav": 155.7331,
+       "balance": 12702.904
+      },
+      {
+       "date": "2024-06-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 79",
+       "amount": 14999.25,
+       "units": 89.481,
+       "nav": 167.6242,
+       "balance": 12792.385
+      },
+      {
+       "date": "2024-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 80",
+       "amount": 14999.25,
+       "units": 90.409,
+       "nav": 165.9053,
+       "balance": 12882.794
+      },
+      {
+       "date": "2024-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 81",
+       "amount": 14999.25,
+       "units": 86.362,
+       "nav": 173.6791,
+       "balance": 12969.156
+      },
+      {
+       "date": "2024-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-10-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 82",
+       "amount": 14999.25,
+       "units": 87.598,
+       "nav": 171.2292,
+       "balance": 13056.754
+      },
+      {
+       "date": "2024-10-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 83",
+       "amount": 14999.25,
+       "units": 89.623,
+       "nav": 167.3601,
+       "balance": 13146.377
+      },
+      {
+       "date": "2024-11-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 84",
+       "amount": 14999.25,
+       "units": 87.796,
+       "nav": 170.8412,
+       "balance": 13234.173
+      },
+      {
+       "date": "2024-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-01-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 85",
+       "amount": 14999.25,
+       "units": 91.873,
+       "nav": 163.2611,
+       "balance": 13326.046
+      },
+      {
+       "date": "2025-01-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 86",
+       "amount": 14999.25,
+       "units": 91.459,
+       "nav": 164.0003,
+       "balance": 13417.505
+      },
+      {
+       "date": "2025-02-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 87",
+       "amount": 14999.25,
+       "units": 96.929,
+       "nav": 154.7446,
+       "balance": 13514.434
+      },
+      {
+       "date": "2025-03-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-04-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 88",
+       "amount": 14999.25,
+       "units": 97.716,
+       "nav": 153.4979,
+       "balance": 13612.15
+      },
+      {
+       "date": "2025-04-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 89",
+       "amount": 14999.25,
+       "units": 88.527,
+       "nav": 169.4316,
+       "balance": 13700.677
+      },
+      {
+       "date": "2025-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 90",
+       "amount": 14999.25,
+       "units": 87.259,
+       "nav": 171.8941,
+       "balance": 13787.936
+      },
+      {
+       "date": "2025-06-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-07-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 91",
+       "amount": 14999.25,
+       "units": 84.66,
+       "nav": 177.1713,
+       "balance": 13872.596
+      },
+      {
+       "date": "2025-07-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 92",
+       "amount": 14999.25,
+       "units": 87.311,
+       "nav": 171.7917,
+       "balance": 13959.907
+      },
+      {
+       "date": "2025-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 93",
+       "amount": 14999.25,
+       "units": 86.858,
+       "nav": 172.6869,
+       "balance": 14046.765
+      },
+      {
+       "date": "2025-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-10-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 94",
+       "amount": 14999.25,
+       "units": 85.712,
+       "nav": 174.9961,
+       "balance": 14132.477
+      },
+      {
+       "date": "2025-10-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-11-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 95",
+       "amount": 14999.25,
+       "units": 84.19,
+       "nav": 178.1603,
+       "balance": 14216.667
+      },
+      {
+       "date": "2025-11-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 96",
+       "amount": 14999.25,
+       "units": 81.973,
+       "nav": 182.9773,
+       "balance": 14298.64
+      },
+      {
+       "date": "2025-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 97",
+       "amount": 14999.25,
+       "units": 81.79,
+       "nav": 183.3876,
+       "balance": 14380.43
+      },
+      {
+       "date": "2026-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 98",
+       "amount": 14999.25,
+       "units": 83.684,
+       "nav": 179.2369,
+       "balance": 14464.114
+      },
+      {
+       "date": "2026-02-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 99",
+       "amount": 14999.25,
+       "units": 86.624,
+       "nav": 173.1538,
+       "balance": 14550.738
+      },
+      {
+       "date": "2026-03-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-04-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 100",
+       "amount": 14999.25,
+       "units": 93.42,
+       "nav": 160.5573,
+       "balance": 14644.158
+      },
+      {
+       "date": "2026-04-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 101",
+       "amount": 14999.25,
+       "units": 89.275,
+       "nav": 168.0127,
+       "balance": 14733.433
+      },
+      {
+       "date": "2026-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 102",
+       "amount": 14999.25,
+       "units": 91.643,
+       "nav": 163.6713,
+       "balance": 14825.076
+      },
+      {
+       "date": "2026-06-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-07-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 103",
+       "amount": 14999.25,
+       "units": 87.399,
+       "nav": 171.6185,
+       "balance": 14912.475
+      },
+      {
+       "date": "2026-07-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 104",
+       "amount": 14999.25,
+       "units": 86.52,
+       "nav": 173.3618,
+       "balance": 14998.995
+      },
+      {
+       "date": "2026-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-09-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 105",
+       "amount": 14999.25,
+       "units": 89.56,
+       "nav": 167.4764,
+       "balance": 15088.555
+      },
+      {
+       "date": "2026-09-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 106",
+       "amount": 14999.25,
+       "units": 94.436,
+       "nav": 158.829,
+       "balance": 15182.991
+      },
+      {
+       "date": "2026-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 107",
+       "amount": 14999.25,
+       "units": 86.79,
+       "nav": 172.8217,
+       "balance": 15269.781
+      },
+      {
+       "date": "2026-11-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.75,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOA0001A",
+     "folio": "90001/01",
+     "amc": "ICICI Prudential Mutual Fund",
+     "scheme": "ICICI Prudential Nifty Next 50 Index Fund - Direct Plan - Growth",
+     "isin": "INF109K01Y80",
+     "amfi": "120684",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 12051.923,
+     "close_calculated": 12051.923,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 68.3607,
+      "value": 823877.89,
+      "cost": 359989.5
+     },
+     "transactions": [
+      {
+       "date": "2018-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 1",
+       "amount": 5000.0,
+       "units": 174.953,
+       "nav": 28.5791,
+       "balance": 174.953
+      },
+      {
+       "date": "2018-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 2",
+       "amount": 5000.0,
+       "units": 187.482,
+       "nav": 26.6692,
+       "balance": 362.435
+      },
+      {
+       "date": "2018-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 3",
+       "amount": 5000.0,
+       "units": 191.208,
+       "nav": 26.1495,
+       "balance": 553.643
+      },
+      {
+       "date": "2018-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 4",
+       "amount": 5000.0,
+       "units": 186.297,
+       "nav": 26.8389,
+       "balance": 739.94
+      },
+      {
+       "date": "2018-05-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 5",
+       "amount": 5000.0,
+       "units": 184.622,
+       "nav": 27.0823,
+       "balance": 924.562
+      },
+      {
+       "date": "2018-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 6",
+       "amount": 5000.0,
+       "units": 194.549,
+       "nav": 25.7005,
+       "balance": 1119.111
+      },
+      {
+       "date": "2018-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 7",
+       "amount": 5000.0,
+       "units": 197.339,
+       "nav": 25.3371,
+       "balance": 1316.45
+      },
+      {
+       "date": "2018-08-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 8",
+       "amount": 5000.0,
+       "units": 184.181,
+       "nav": 27.1472,
+       "balance": 1500.631
+      },
+      {
+       "date": "2018-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 9",
+       "amount": 5000.0,
+       "units": 184.458,
+       "nav": 27.1065,
+       "balance": 1685.089
+      },
+      {
+       "date": "2018-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 10",
+       "amount": 5000.0,
+       "units": 212.272,
+       "nav": 23.5547,
+       "balance": 1897.361
+      },
+      {
+       "date": "2018-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 11",
+       "amount": 5000.0,
+       "units": 202.197,
+       "nav": 24.7283,
+       "balance": 2099.558
+      },
+      {
+       "date": "2018-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 12",
+       "amount": 5000.0,
+       "units": 201.996,
+       "nav": 24.753,
+       "balance": 2301.554
+      },
+      {
+       "date": "2019-01-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 13",
+       "amount": 5000.0,
+       "units": 198.631,
+       "nav": 25.1723,
+       "balance": 2500.185
+      },
+      {
+       "date": "2019-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 14",
+       "amount": 5000.0,
+       "units": 208.374,
+       "nav": 23.9953,
+       "balance": 2708.559
+      },
+      {
+       "date": "2019-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 15",
+       "amount": 5000.0,
+       "units": 201.094,
+       "nav": 24.864,
+       "balance": 2909.653
+      },
+      {
+       "date": "2019-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 16",
+       "amount": 5000.0,
+       "units": 195.318,
+       "nav": 25.5993,
+       "balance": 3104.971
+      },
+      {
+       "date": "2019-05-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 17",
+       "amount": 5000.0,
+       "units": 202.114,
+       "nav": 24.7385,
+       "balance": 3307.085
+      },
+      {
+       "date": "2019-06-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 18",
+       "amount": 5000.0,
+       "units": 200.693,
+       "nav": 24.9137,
+       "balance": 3507.778
+      },
+      {
+       "date": "2019-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 19",
+       "amount": 5000.0,
+       "units": 200.741,
+       "nav": 24.9077,
+       "balance": 3708.519
+      },
+      {
+       "date": "2019-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 20",
+       "amount": 5000.0,
+       "units": 214.203,
+       "nav": 23.3423,
+       "balance": 3922.722
+      },
+      {
+       "date": "2019-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 21",
+       "amount": 5000.0,
+       "units": 211.164,
+       "nav": 23.6783,
+       "balance": 4133.886
+      },
+      {
+       "date": "2019-10-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 22",
+       "amount": 5000.0,
+       "units": 208.156,
+       "nav": 24.0205,
+       "balance": 4342.042
+      },
+      {
+       "date": "2019-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 23",
+       "amount": 5000.0,
+       "units": 192.422,
+       "nav": 25.9846,
+       "balance": 4534.464
+      },
+      {
+       "date": "2019-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 24",
+       "amount": 5000.0,
+       "units": 194.391,
+       "nav": 25.7214,
+       "balance": 4728.855
+      },
+      {
+       "date": "2020-01-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 25",
+       "amount": 5000.0,
+       "units": 196.195,
+       "nav": 25.4848,
+       "balance": 4925.05
+      },
+      {
+       "date": "2020-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 26",
+       "amount": 5000.0,
+       "units": 191.892,
+       "nav": 26.0563,
+       "balance": 5116.942
+      },
+      {
+       "date": "2020-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 27",
+       "amount": 5000.0,
+       "units": 203.284,
+       "nav": 24.5961,
+       "balance": 5320.226
+      },
+      {
+       "date": "2020-04-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 28",
+       "amount": 5000.0,
+       "units": 252.16,
+       "nav": 19.8287,
+       "balance": 5572.386
+      },
+      {
+       "date": "2020-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 29",
+       "amount": 5000.0,
+       "units": 240.425,
+       "nav": 20.7965,
+       "balance": 5812.811
+      },
+      {
+       "date": "2020-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 30",
+       "amount": 5000.0,
+       "units": 216.353,
+       "nav": 23.1104,
+       "balance": 6029.164
+      },
+      {
+       "date": "2020-07-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 31",
+       "amount": 4999.75,
+       "units": 208.592,
+       "nav": 23.969,
+       "balance": 6237.756
+      },
+      {
+       "date": "2020-07-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 32",
+       "amount": 4999.75,
+       "units": 203.712,
+       "nav": 24.5432,
+       "balance": 6441.468
+      },
+      {
+       "date": "2020-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-09-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 33",
+       "amount": 4999.75,
+       "units": 202.626,
+       "nav": 24.6748,
+       "balance": 6644.094
+      },
+      {
+       "date": "2020-09-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 34",
+       "amount": 4999.75,
+       "units": 200.553,
+       "nav": 24.9298,
+       "balance": 6844.647
+      },
+      {
+       "date": "2020-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-11-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 35",
+       "amount": 4999.75,
+       "units": 194.052,
+       "nav": 25.765,
+       "balance": 7038.699
+      },
+      {
+       "date": "2020-11-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-12-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 36",
+       "amount": 4999.75,
+       "units": 172.615,
+       "nav": 28.9648,
+       "balance": 7211.314
+      },
+      {
+       "date": "2020-12-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 37",
+       "amount": 4999.75,
+       "units": 162.0,
+       "nav": 30.8627,
+       "balance": 7373.314
+      },
+      {
+       "date": "2021-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-02-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 38",
+       "amount": 4999.75,
+       "units": 162.136,
+       "nav": 30.8367,
+       "balance": 7535.45
+      },
+      {
+       "date": "2021-02-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-03-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 39",
+       "amount": 4999.75,
+       "units": 155.393,
+       "nav": 32.1748,
+       "balance": 7690.843
+      },
+      {
+       "date": "2021-03-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 40",
+       "amount": 4999.75,
+       "units": 159.461,
+       "nav": 31.354,
+       "balance": 7850.304
+      },
+      {
+       "date": "2021-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 41",
+       "amount": 4999.75,
+       "units": 154.488,
+       "nav": 32.3633,
+       "balance": 8004.792
+      },
+      {
+       "date": "2021-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-06-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 42",
+       "amount": 4999.75,
+       "units": 140.863,
+       "nav": 35.4937,
+       "balance": 8145.655
+      },
+      {
+       "date": "2021-06-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 43",
+       "amount": 4999.75,
+       "units": 141.442,
+       "nav": 35.3483,
+       "balance": 8287.097
+      },
+      {
+       "date": "2021-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 44",
+       "amount": 4999.75,
+       "units": 138.106,
+       "nav": 36.2023,
+       "balance": 8425.203
+      },
+      {
+       "date": "2021-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-09-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 45",
+       "amount": 4999.75,
+       "units": 128.925,
+       "nav": 38.7802,
+       "balance": 8554.128
+      },
+      {
+       "date": "2021-09-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 46",
+       "amount": 4999.75,
+       "units": 126.501,
+       "nav": 39.5234,
+       "balance": 8680.629
+      },
+      {
+       "date": "2021-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-11-08",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 47",
+       "amount": 4999.75,
+       "units": 125.507,
+       "nav": 39.8365,
+       "balance": 8806.136
+      },
+      {
+       "date": "2021-11-08",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-12-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 48",
+       "amount": 4999.75,
+       "units": 131.839,
+       "nav": 37.9231,
+       "balance": 8937.975
+      },
+      {
+       "date": "2021-12-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 49",
+       "amount": 4999.75,
+       "units": 127.876,
+       "nav": 39.0985,
+       "balance": 9065.851
+      },
+      {
+       "date": "2022-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-02-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 50",
+       "amount": 4999.75,
+       "units": 131.056,
+       "nav": 38.1496,
+       "balance": 9196.907
+      },
+      {
+       "date": "2022-02-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-03-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 51",
+       "amount": 4999.75,
+       "units": 143.759,
+       "nav": 34.7787,
+       "balance": 9340.666
+      },
+      {
+       "date": "2022-03-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 52",
+       "amount": 4999.75,
+       "units": 127.495,
+       "nav": 39.2153,
+       "balance": 9468.161
+      },
+      {
+       "date": "2022-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 53",
+       "amount": 4999.75,
+       "units": 132.195,
+       "nav": 37.821,
+       "balance": 9600.356
+      },
+      {
+       "date": "2022-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 54",
+       "amount": 4999.75,
+       "units": 142.86,
+       "nav": 34.9976,
+       "balance": 9743.216
+      },
+      {
+       "date": "2022-06-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 55",
+       "amount": 4999.75,
+       "units": 145.9,
+       "nav": 34.2684,
+       "balance": 9889.116
+      },
+      {
+       "date": "2022-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-08-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 56",
+       "amount": 4999.75,
+       "units": 130.392,
+       "nav": 38.3439,
+       "balance": 10019.508
+      },
+      {
+       "date": "2022-08-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 57",
+       "amount": 4999.75,
+       "units": 124.65,
+       "nav": 40.1103,
+       "balance": 10144.158
+      },
+      {
+       "date": "2022-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-10-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 58",
+       "amount": 4999.75,
+       "units": 127.266,
+       "nav": 39.2857,
+       "balance": 10271.424
+      },
+      {
+       "date": "2022-10-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-11-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 59",
+       "amount": 4999.75,
+       "units": 125.568,
+       "nav": 39.817,
+       "balance": 10396.992
+      },
+      {
+       "date": "2022-11-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 60",
+       "amount": 4999.75,
+       "units": 123.961,
+       "nav": 40.3332,
+       "balance": 10520.953
+      },
+      {
+       "date": "2022-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-01-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 61",
+       "amount": 4999.75,
+       "units": 128.974,
+       "nav": 38.7656,
+       "balance": 10649.927
+      },
+      {
+       "date": "2023-01-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-02-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 62",
+       "amount": 4999.75,
+       "units": 140.525,
+       "nav": 35.579,
+       "balance": 10790.452
+      },
+      {
+       "date": "2023-02-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 63",
+       "amount": 4999.75,
+       "units": 141.8,
+       "nav": 35.2592,
+       "balance": 10932.252
+      },
+      {
+       "date": "2023-03-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-04-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 64",
+       "amount": 4999.75,
+       "units": 142.569,
+       "nav": 35.0691,
+       "balance": 11074.821
+      },
+      {
+       "date": "2023-04-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-05-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 65",
+       "amount": 4999.75,
+       "units": 135.489,
+       "nav": 36.9016,
+       "balance": 11210.31
+      },
+      {
+       "date": "2023-05-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-06-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 66",
+       "amount": 4999.75,
+       "units": 128.084,
+       "nav": 39.0348,
+       "balance": 11338.394
+      },
+      {
+       "date": "2023-06-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-07-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 67",
+       "amount": 4999.75,
+       "units": 123.102,
+       "nav": 40.6146,
+       "balance": 11461.496
+      },
+      {
+       "date": "2023-07-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-08-07",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 68",
+       "amount": 4999.75,
+       "units": 120.969,
+       "nav": 41.3309,
+       "balance": 11582.465
+      },
+      {
+       "date": "2023-08-07",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-09-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 69",
+       "amount": 4999.75,
+       "units": 119.678,
+       "nav": 41.7768,
+       "balance": 11702.143
+      },
+      {
+       "date": "2023-09-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-10-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 70",
+       "amount": 4999.75,
+       "units": 121.407,
+       "nav": 41.1818,
+       "balance": 11823.55
+      },
+      {
+       "date": "2023-10-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-11-06",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 71",
+       "amount": 4999.75,
+       "units": 119.857,
+       "nav": 41.7144,
+       "balance": 11943.407
+      },
+      {
+       "date": "2023-11-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-12-05",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 72",
+       "amount": 4999.75,
+       "units": 108.516,
+       "nav": 46.0737,
+       "balance": 12051.923
+      },
+      {
+       "date": "2023-12-05",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOA0001A",
+     "folio": "90002/01",
+     "amc": "Motilal Oswal Mutual Fund",
+     "scheme": "Motilal Oswal Nifty Midcap 150 Index Fund - Direct Plan - Growth",
+     "isin": "INF247L01916",
+     "amfi": "147622",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 47306.007,
+     "close_calculated": 47306.007,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 41.2784,
+      "value": 1952716.28,
+      "cost": 899961.5
+     },
+     "transactions": [
+      {
+       "date": "2020-04-13",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 1",
+       "amount": 10000.0,
+       "units": 1183.684,
+       "nav": 8.4482,
+       "balance": 1183.684
+      },
+      {
+       "date": "2020-04-15",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 100000.0,
+       "units": 11684.427,
+       "nav": 8.5584,
+       "balance": 12868.111
+      },
+      {
+       "date": "2020-05-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 2",
+       "amount": 10000.0,
+       "units": 1138.33,
+       "nav": 8.7848,
+       "balance": 14006.441
+      },
+      {
+       "date": "2020-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 3",
+       "amount": 10000.0,
+       "units": 1029.94,
+       "nav": 9.7093,
+       "balance": 15036.381
+      },
+      {
+       "date": "2020-07-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 4",
+       "amount": 9999.5,
+       "units": 967.023,
+       "nav": 10.3405,
+       "balance": 16003.404
+      },
+      {
+       "date": "2020-07-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-08-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 5",
+       "amount": 9999.5,
+       "units": 907.099,
+       "nav": 11.0236,
+       "balance": 16910.503
+      },
+      {
+       "date": "2020-08-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-09-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 6",
+       "amount": 9999.5,
+       "units": 879.092,
+       "nav": 11.3748,
+       "balance": 17789.595
+      },
+      {
+       "date": "2020-09-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-10-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 7",
+       "amount": 9999.5,
+       "units": 868.05,
+       "nav": 11.5195,
+       "balance": 18657.645
+      },
+      {
+       "date": "2020-10-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-11-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 8",
+       "amount": 9999.5,
+       "units": 824.252,
+       "nav": 12.1316,
+       "balance": 19481.897
+      },
+      {
+       "date": "2020-11-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-12-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 9",
+       "amount": 9999.5,
+       "units": 731.508,
+       "nav": 13.6697,
+       "balance": 20213.405
+      },
+      {
+       "date": "2020-12-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-01-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 10",
+       "amount": 9999.5,
+       "units": 677.354,
+       "nav": 14.7626,
+       "balance": 20890.759
+      },
+      {
+       "date": "2021-01-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-02-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 11",
+       "amount": 9999.5,
+       "units": 653.814,
+       "nav": 15.2941,
+       "balance": 21544.573
+      },
+      {
+       "date": "2021-02-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-03-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 12",
+       "amount": 9999.5,
+       "units": 614.514,
+       "nav": 16.2722,
+       "balance": 22159.087
+      },
+      {
+       "date": "2021-03-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-04-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 13",
+       "amount": 9999.5,
+       "units": 643.56,
+       "nav": 15.5378,
+       "balance": 22802.647
+      },
+      {
+       "date": "2021-04-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-05-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 14",
+       "amount": 9999.5,
+       "units": 606.332,
+       "nav": 16.4918,
+       "balance": 23408.979
+      },
+      {
+       "date": "2021-05-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 15",
+       "amount": 9999.5,
+       "units": 551.916,
+       "nav": 18.1178,
+       "balance": 23960.895
+      },
+      {
+       "date": "2021-06-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-07-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 16",
+       "amount": 9999.5,
+       "units": 544.404,
+       "nav": 18.3678,
+       "balance": 24505.299
+      },
+      {
+       "date": "2021-07-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-08-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 17",
+       "amount": 9999.5,
+       "units": 543.546,
+       "nav": 18.3968,
+       "balance": 25048.845
+      },
+      {
+       "date": "2021-08-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-09-13",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 18",
+       "amount": 9999.5,
+       "units": 508.518,
+       "nav": 19.664,
+       "balance": 25557.363
+      },
+      {
+       "date": "2021-09-13",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-10-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 19",
+       "amount": 9999.5,
+       "units": 476.214,
+       "nav": 20.9979,
+       "balance": 26033.577
+      },
+      {
+       "date": "2021-10-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-11-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 20",
+       "amount": 9999.5,
+       "units": 470.866,
+       "nav": 21.2364,
+       "balance": 26504.443
+      },
+      {
+       "date": "2021-11-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-12-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 21",
+       "amount": 9999.5,
+       "units": 479.806,
+       "nav": 20.8407,
+       "balance": 26984.249
+      },
+      {
+       "date": "2021-12-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-01-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 22",
+       "amount": 9999.5,
+       "units": 476.226,
+       "nav": 20.9974,
+       "balance": 27460.475
+      },
+      {
+       "date": "2022-01-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-02-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 23",
+       "amount": 9999.5,
+       "units": 492.635,
+       "nav": 20.298,
+       "balance": 27953.11
+      },
+      {
+       "date": "2022-02-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-03-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 24",
+       "amount": 9999.5,
+       "units": 532.361,
+       "nav": 18.7833,
+       "balance": 28485.471
+      },
+      {
+       "date": "2022-03-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-04-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 25",
+       "amount": 9999.5,
+       "units": 478.582,
+       "nav": 20.894,
+       "balance": 28964.053
+      },
+      {
+       "date": "2022-04-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-05-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 26",
+       "amount": 9999.5,
+       "units": 542.72,
+       "nav": 18.4248,
+       "balance": 29506.773
+      },
+      {
+       "date": "2022-05-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 27",
+       "amount": 9999.5,
+       "units": 540.932,
+       "nav": 18.4857,
+       "balance": 30047.705
+      },
+      {
+       "date": "2022-06-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-07-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 28",
+       "amount": 9999.5,
+       "units": 529.699,
+       "nav": 18.8777,
+       "balance": 30577.404
+      },
+      {
+       "date": "2022-07-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-08-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 29",
+       "amount": 9999.5,
+       "units": 488.231,
+       "nav": 20.4811,
+       "balance": 31065.635
+      },
+      {
+       "date": "2022-08-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-09-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 30",
+       "amount": 9999.5,
+       "units": 457.254,
+       "nav": 21.8686,
+       "balance": 31522.889
+      },
+      {
+       "date": "2022-09-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-10-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 31",
+       "amount": 9999.5,
+       "units": 474.474,
+       "nav": 21.0749,
+       "balance": 31997.363
+      },
+      {
+       "date": "2022-10-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-11-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 32",
+       "amount": 9999.5,
+       "units": 470.919,
+       "nav": 21.234,
+       "balance": 32468.282
+      },
+      {
+       "date": "2022-11-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-12-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 33",
+       "amount": 9999.5,
+       "units": 457.802,
+       "nav": 21.8424,
+       "balance": 32926.084
+      },
+      {
+       "date": "2022-12-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-01-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 34",
+       "amount": 9999.5,
+       "units": 469.881,
+       "nav": 21.2809,
+       "balance": 33395.965
+      },
+      {
+       "date": "2023-01-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-02-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 35",
+       "amount": 9999.5,
+       "units": 476.151,
+       "nav": 21.0007,
+       "balance": 33872.116
+      },
+      {
+       "date": "2023-02-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 36",
+       "amount": 9999.5,
+       "units": 482.369,
+       "nav": 20.73,
+       "balance": 34354.485
+      },
+      {
+       "date": "2023-03-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-04-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 37",
+       "amount": 9999.5,
+       "units": 484.653,
+       "nav": 20.6323,
+       "balance": 34839.138
+      },
+      {
+       "date": "2023-04-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-05-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 38",
+       "amount": 9999.5,
+       "units": 458.285,
+       "nav": 21.8194,
+       "balance": 35297.423
+      },
+      {
+       "date": "2023-05-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-06-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 39",
+       "amount": 9999.5,
+       "units": 433.545,
+       "nav": 23.0645,
+       "balance": 35730.968
+      },
+      {
+       "date": "2023-06-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-07-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 40",
+       "amount": 9999.5,
+       "units": 415.474,
+       "nav": 24.0677,
+       "balance": 36146.442
+      },
+      {
+       "date": "2023-07-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-08-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 41",
+       "amount": 9999.5,
+       "units": 391.956,
+       "nav": 25.5118,
+       "balance": 36538.398
+      },
+      {
+       "date": "2023-08-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-09-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 42",
+       "amount": 9999.5,
+       "units": 359.49,
+       "nav": 27.8158,
+       "balance": 36897.888
+      },
+      {
+       "date": "2023-09-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-10-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 43",
+       "amount": 9999.5,
+       "units": 370.482,
+       "nav": 26.9905,
+       "balance": 37268.37
+      },
+      {
+       "date": "2023-10-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-11-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 44",
+       "amount": 9999.5,
+       "units": 366.694,
+       "nav": 27.2693,
+       "balance": 37635.064
+      },
+      {
+       "date": "2023-11-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-12-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 45",
+       "amount": 9999.5,
+       "units": 336.313,
+       "nav": 29.7327,
+       "balance": 37971.377
+      },
+      {
+       "date": "2023-12-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-01-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 46",
+       "amount": 9999.5,
+       "units": 319.627,
+       "nav": 31.2849,
+       "balance": 38291.004
+      },
+      {
+       "date": "2024-01-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-02-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 47",
+       "amount": 9999.5,
+       "units": 316.893,
+       "nav": 31.5548,
+       "balance": 38607.897
+      },
+      {
+       "date": "2024-02-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-03-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 48",
+       "amount": 9999.5,
+       "units": 310.674,
+       "nav": 32.1865,
+       "balance": 38918.571
+      },
+      {
+       "date": "2024-03-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-04-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 49",
+       "amount": 9999.5,
+       "units": 298.88,
+       "nav": 33.4566,
+       "balance": 39217.451
+      },
+      {
+       "date": "2024-04-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-05-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 50",
+       "amount": 9999.5,
+       "units": 302.165,
+       "nav": 33.0928,
+       "balance": 39519.616
+      },
+      {
+       "date": "2024-05-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 51",
+       "amount": 9999.5,
+       "units": 278.905,
+       "nav": 35.8527,
+       "balance": 39798.521
+      },
+      {
+       "date": "2024-06-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-07-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 52",
+       "amount": 9999.5,
+       "units": 261.426,
+       "nav": 38.2498,
+       "balance": 40059.947
+      },
+      {
+       "date": "2024-07-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-08-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 53",
+       "amount": 9999.5,
+       "units": 261.947,
+       "nav": 38.1738,
+       "balance": 40321.894
+      },
+      {
+       "date": "2024-08-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-09-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 54",
+       "amount": 9999.5,
+       "units": 254.078,
+       "nav": 39.356,
+       "balance": 40575.972
+      },
+      {
+       "date": "2024-09-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-10-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 55",
+       "amount": 9999.5,
+       "units": 253.747,
+       "nav": 39.4074,
+       "balance": 40829.719
+      },
+      {
+       "date": "2024-10-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-11-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 56",
+       "amount": 9999.5,
+       "units": 267.579,
+       "nav": 37.3703,
+       "balance": 41097.298
+      },
+      {
+       "date": "2024-11-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-12-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 57",
+       "amount": 9999.5,
+       "units": 254.533,
+       "nav": 39.2856,
+       "balance": 41351.831
+      },
+      {
+       "date": "2024-12-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-01-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 58",
+       "amount": 9999.5,
+       "units": 274.139,
+       "nav": 36.476,
+       "balance": 41625.97
+      },
+      {
+       "date": "2025-01-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-02-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 59",
+       "amount": 9999.5,
+       "units": 285.952,
+       "nav": 34.9691,
+       "balance": 41911.922
+      },
+      {
+       "date": "2025-02-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-03-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 60",
+       "amount": 9999.5,
+       "units": 307.636,
+       "nav": 32.5043,
+       "balance": 42219.558
+      },
+      {
+       "date": "2025-03-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-04-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 61",
+       "amount": 9999.5,
+       "units": 297.988,
+       "nav": 33.5567,
+       "balance": 42517.546
+      },
+      {
+       "date": "2025-04-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-05-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 62",
+       "amount": 9999.5,
+       "units": 272.811,
+       "nav": 36.6536,
+       "balance": 42790.357
+      },
+      {
+       "date": "2025-05-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 63",
+       "amount": 9999.5,
+       "units": 252.974,
+       "nav": 39.5278,
+       "balance": 43043.331
+      },
+      {
+       "date": "2025-06-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-07-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 64",
+       "amount": 9999.5,
+       "units": 253.945,
+       "nav": 39.3766,
+       "balance": 43297.276
+      },
+      {
+       "date": "2025-07-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-08-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 65",
+       "amount": 9999.5,
+       "units": 263.781,
+       "nav": 37.9083,
+       "balance": 43561.057
+      },
+      {
+       "date": "2025-08-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-09-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 66",
+       "amount": 9999.5,
+       "units": 257.252,
+       "nav": 38.8704,
+       "balance": 43818.309
+      },
+      {
+       "date": "2025-09-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-10-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 67",
+       "amount": 9999.5,
+       "units": 254.458,
+       "nav": 39.2972,
+       "balance": 44072.767
+      },
+      {
+       "date": "2025-10-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-11-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 68",
+       "amount": 9999.5,
+       "units": 249.94,
+       "nav": 40.0076,
+       "balance": 44322.707
+      },
+      {
+       "date": "2025-11-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-12-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 69",
+       "amount": 9999.5,
+       "units": 254.675,
+       "nav": 39.2637,
+       "balance": 44577.382
+      },
+      {
+       "date": "2025-12-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-01-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 70",
+       "amount": 9999.5,
+       "units": 251.923,
+       "nav": 39.6927,
+       "balance": 44829.305
+      },
+      {
+       "date": "2026-01-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-02-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 71",
+       "amount": 9999.5,
+       "units": 247.118,
+       "nav": 40.4645,
+       "balance": 45076.423
+      },
+      {
+       "date": "2026-02-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-03-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 72",
+       "amount": 9999.5,
+       "units": 261.875,
+       "nav": 38.1842,
+       "balance": 45338.298
+      },
+      {
+       "date": "2026-03-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-04-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 73",
+       "amount": 9999.5,
+       "units": 259.242,
+       "nav": 38.5721,
+       "balance": 45597.54
+      },
+      {
+       "date": "2026-04-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-05-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 74",
+       "amount": 9999.5,
+       "units": 245.114,
+       "nav": 40.7953,
+       "balance": 45842.654
+      },
+      {
+       "date": "2026-05-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-06-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 75",
+       "amount": 9999.5,
+       "units": 251.741,
+       "nav": 39.7214,
+       "balance": 46094.395
+      },
+      {
+       "date": "2026-06-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-07-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 76",
+       "amount": 9999.5,
+       "units": 238.086,
+       "nav": 41.9995,
+       "balance": 46332.481
+      },
+      {
+       "date": "2026-07-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-08-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 77",
+       "amount": 9999.5,
+       "units": 234.763,
+       "nav": 42.594,
+       "balance": 46567.244
+      },
+      {
+       "date": "2026-08-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-09-10",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 78",
+       "amount": 9999.5,
+       "units": 240.478,
+       "nav": 41.5817,
+       "balance": 46807.722
+      },
+      {
+       "date": "2026-09-10",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-10-12",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 79",
+       "amount": 9999.5,
+       "units": 254.746,
+       "nav": 39.2528,
+       "balance": 47062.468
+      },
+      {
+       "date": "2026-10-12",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-11-11",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 80",
+       "amount": 9999.5,
+       "units": 243.539,
+       "nav": 41.0591,
+       "balance": 47306.007
+      },
+      {
+       "date": "2026-11-11",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOA0001A",
+     "folio": "90003/01",
+     "amc": "HDFC Mutual Fund",
+     "scheme": "HDFC Gold ETF Fund of Fund - Direct Plan - Growth Option",
+     "isin": "INF179K01VX0",
+     "amfi": "119132",
+     "asset_type": "OTHER",
+     "open": 0.0,
+     "close": 17036.911,
+     "close_calculated": 17036.911,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 38.5576,
+      "value": 656902.4,
+      "cost": 249995.0
+     },
+     "transactions": [
+      {
+       "date": "2019-03-11",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 150000.0,
+       "units": 14010.704,
+       "nav": 10.7061,
+       "balance": 14010.704
+      },
+      {
+       "date": "2022-06-20",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 99995.0,
+       "units": 6042.396,
+       "nav": 16.5489,
+       "balance": 20053.1
+      },
+      {
+       "date": "2022-06-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 5.0,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-10-15",
+       "type": "REDEMPTION",
+       "description": "Redemption",
+       "amount": -120000.0,
+       "units": -3016.189,
+       "nav": 39.7853,
+       "balance": 17036.911
+      }
+     ]
+    },
+    {
+     "pan": "DEMOA0001A",
+     "folio": "90004/01",
+     "amc": "Bandhan Mutual Fund",
+     "scheme": "BANDHAN LIQUID Fund - Direct Plan - Growth",
+     "isin": "INF194K01I60",
+     "amfi": "118364",
+     "asset_type": "DEBT",
+     "open": 0.0,
+     "close": 133.615,
+     "close_calculated": 133.615,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 3475.7564,
+      "value": 464413.19,
+      "cost": 499975.0
+     },
+     "transactions": [
+      {
+       "date": "2021-02-01",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 299985.0,
+       "units": 121.295,
+       "nav": 2473.1761,
+       "balance": 121.295
+      },
+      {
+       "date": "2021-02-01",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 15.0,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-20",
+       "type": "REDEMPTION",
+       "description": "Redemption",
+       "amount": -150000.0,
+       "units": -55.323,
+       "nav": 2711.3663,
+       "balance": 65.972
+      },
+      {
+       "date": "2024-06-06",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 199990.0,
+       "units": 67.643,
+       "nav": 2956.5496,
+       "balance": 133.615
+      },
+      {
+       "date": "2024-06-06",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 10.0,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    }
+   ],
+   "warnings": [],
+   "pans": [
+    "DEMOA0001A"
+   ]
+  },
+  {
+   "id": "sample00000000002",
+   "source_file": "Sample CAS B (made up).pdf",
+   "period_from": "2019-01-01",
+   "period_to": "2026-12-02",
+   "investor_name": "Sample Investor B",
+   "email": null,
+   "file_type": "CAMS",
+   "parsed_at": "2026-12-03T10:22:49",
+   "schemes": [
+    {
+     "pan": "DEMOB0002B",
+     "folio": "90101/01",
+     "amc": "Motilal Oswal Mutual Fund",
+     "scheme": "Motilal Oswal Nifty Smallcap 250 Index Fund - Direct Plan - Growth",
+     "isin": "INF247L01932",
+     "amfi": "147623",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 25813.897,
+     "close_calculated": 25813.897,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 40.3986,
+      "value": 1042845.3,
+      "cost": 612469.0
+     },
+     "transactions": [
+      {
+       "date": "2020-09-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 1",
+       "amount": 7499.62,
+       "units": 674.408,
+       "nav": 11.1203,
+       "balance": 674.408
+      },
+      {
+       "date": "2020-09-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-10-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 2",
+       "amount": 7499.62,
+       "units": 667.327,
+       "nav": 11.2383,
+       "balance": 1341.735
+      },
+      {
+       "date": "2020-10-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-11-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 3",
+       "amount": 7499.62,
+       "units": 628.346,
+       "nav": 11.9355,
+       "balance": 1970.081
+      },
+      {
+       "date": "2020-11-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-12-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 4",
+       "amount": 7499.62,
+       "units": 593.024,
+       "nav": 12.6464,
+       "balance": 2563.105
+      },
+      {
+       "date": "2020-12-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-01-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 5",
+       "amount": 7499.62,
+       "units": 531.108,
+       "nav": 14.1207,
+       "balance": 3094.213
+      },
+      {
+       "date": "2021-01-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-02-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 6",
+       "amount": 7499.62,
+       "units": 501.322,
+       "nav": 14.9597,
+       "balance": 3595.535
+      },
+      {
+       "date": "2021-02-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-03-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 7",
+       "amount": 7499.62,
+       "units": 481.826,
+       "nav": 15.565,
+       "balance": 4077.361
+      },
+      {
+       "date": "2021-03-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-04-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 8",
+       "amount": 7499.62,
+       "units": 486.06,
+       "nav": 15.4294,
+       "balance": 4563.421
+      },
+      {
+       "date": "2021-04-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-05-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 9",
+       "amount": 7499.62,
+       "units": 434.129,
+       "nav": 17.2751,
+       "balance": 4997.55
+      },
+      {
+       "date": "2021-05-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-06-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 10",
+       "amount": 7499.62,
+       "units": 406.6,
+       "nav": 18.4447,
+       "balance": 5404.15
+      },
+      {
+       "date": "2021-06-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-07-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 11",
+       "amount": 7499.62,
+       "units": 379.196,
+       "nav": 19.7777,
+       "balance": 5783.346
+      },
+      {
+       "date": "2021-07-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-08-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 12",
+       "amount": 7499.62,
+       "units": 395.762,
+       "nav": 18.9498,
+       "balance": 6179.108
+      },
+      {
+       "date": "2021-08-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-09-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 13",
+       "amount": 7499.62,
+       "units": 369.862,
+       "nav": 20.2768,
+       "balance": 6548.97
+      },
+      {
+       "date": "2021-09-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-10-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 14",
+       "amount": 7499.62,
+       "units": 350.674,
+       "nav": 21.3863,
+       "balance": 6899.644
+      },
+      {
+       "date": "2021-10-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-11-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 15",
+       "amount": 7499.62,
+       "units": 360.557,
+       "nav": 20.8001,
+       "balance": 7260.201
+      },
+      {
+       "date": "2021-11-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-12-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 16",
+       "amount": 7499.62,
+       "units": 367.592,
+       "nav": 20.402,
+       "balance": 7627.793
+      },
+      {
+       "date": "2021-12-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-01-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 17",
+       "amount": 7499.62,
+       "units": 329.03,
+       "nav": 22.7931,
+       "balance": 7956.823
+      },
+      {
+       "date": "2022-01-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-02-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 18",
+       "amount": 7499.62,
+       "units": 372.682,
+       "nav": 20.1234,
+       "balance": 8329.505
+      },
+      {
+       "date": "2022-02-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-03-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 19",
+       "amount": 7499.62,
+       "units": 362.667,
+       "nav": 20.6791,
+       "balance": 8692.172
+      },
+      {
+       "date": "2022-03-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-04-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 20",
+       "amount": 7499.62,
+       "units": 351.063,
+       "nav": 21.3626,
+       "balance": 9043.235
+      },
+      {
+       "date": "2022-04-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-05-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 21",
+       "amount": 7499.62,
+       "units": 390.247,
+       "nav": 19.2176,
+       "balance": 9433.482
+      },
+      {
+       "date": "2022-05-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-17",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 49997.5,
+       "units": 2847.06,
+       "nav": 17.5611,
+       "balance": 12280.542
+      },
+      {
+       "date": "2022-06-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 2.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 22",
+       "amount": 7499.62,
+       "units": 440.7,
+       "nav": 17.0175,
+       "balance": 12721.242
+      },
+      {
+       "date": "2022-06-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-07-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 23",
+       "amount": 7499.62,
+       "units": 390.935,
+       "nav": 19.1838,
+       "balance": 13112.177
+      },
+      {
+       "date": "2022-07-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-08-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 24",
+       "amount": 7499.62,
+       "units": 376.273,
+       "nav": 19.9313,
+       "balance": 13488.45
+      },
+      {
+       "date": "2022-08-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-09-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 25",
+       "amount": 7499.62,
+       "units": 354.282,
+       "nav": 21.1685,
+       "balance": 13842.732
+      },
+      {
+       "date": "2022-09-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-10-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 26",
+       "amount": 7499.62,
+       "units": 361.415,
+       "nav": 20.7507,
+       "balance": 14204.147
+      },
+      {
+       "date": "2022-10-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-11-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 27",
+       "amount": 7499.62,
+       "units": 359.829,
+       "nav": 20.8422,
+       "balance": 14563.976
+      },
+      {
+       "date": "2022-11-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-12-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 28",
+       "amount": 7499.62,
+       "units": 345.907,
+       "nav": 21.681,
+       "balance": 14909.883
+      },
+      {
+       "date": "2022-12-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-01-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 29",
+       "amount": 7499.62,
+       "units": 360.656,
+       "nav": 20.7944,
+       "balance": 15270.539
+      },
+      {
+       "date": "2023-01-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-02-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 30",
+       "amount": 7499.62,
+       "units": 368.682,
+       "nav": 20.3417,
+       "balance": 15639.221
+      },
+      {
+       "date": "2023-02-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 31",
+       "amount": 7499.62,
+       "units": 383.469,
+       "nav": 19.5573,
+       "balance": 16022.69
+      },
+      {
+       "date": "2023-03-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-04-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 32",
+       "amount": 7499.62,
+       "units": 368.32,
+       "nav": 20.3617,
+       "balance": 16391.01
+      },
+      {
+       "date": "2023-04-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-05-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 33",
+       "amount": 7499.62,
+       "units": 346.949,
+       "nav": 21.6159,
+       "balance": 16737.959
+      },
+      {
+       "date": "2023-05-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-06-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 34",
+       "amount": 7499.62,
+       "units": 320.208,
+       "nav": 23.4211,
+       "balance": 17058.167
+      },
+      {
+       "date": "2023-06-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-07-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 35",
+       "amount": 7499.62,
+       "units": 304.228,
+       "nav": 24.6513,
+       "balance": 17362.395
+      },
+      {
+       "date": "2023-07-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-08-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 36",
+       "amount": 7499.62,
+       "units": 294.387,
+       "nav": 25.4754,
+       "balance": 17656.782
+      },
+      {
+       "date": "2023-08-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-09-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 37",
+       "amount": 7499.62,
+       "units": 276.275,
+       "nav": 27.1455,
+       "balance": 17933.057
+      },
+      {
+       "date": "2023-09-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-10-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 38",
+       "amount": 7499.62,
+       "units": 271.323,
+       "nav": 27.6409,
+       "balance": 18204.38
+      },
+      {
+       "date": "2023-10-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-11-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 39",
+       "amount": 7499.62,
+       "units": 259.113,
+       "nav": 28.9434,
+       "balance": 18463.493
+      },
+      {
+       "date": "2023-11-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-12-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 40",
+       "amount": 7499.62,
+       "units": 250.606,
+       "nav": 29.9259,
+       "balance": 18714.099
+      },
+      {
+       "date": "2023-12-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-01-23",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 41",
+       "amount": 7499.62,
+       "units": 236.74,
+       "nav": 31.6787,
+       "balance": 18950.839
+      },
+      {
+       "date": "2024-01-23",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-02-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 42",
+       "amount": 7499.62,
+       "units": 222.602,
+       "nav": 33.6907,
+       "balance": 19173.441
+      },
+      {
+       "date": "2024-02-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-03-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 43",
+       "amount": 7499.62,
+       "units": 244.945,
+       "nav": 30.6176,
+       "balance": 19418.386
+      },
+      {
+       "date": "2024-03-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-04-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 44",
+       "amount": 7499.62,
+       "units": 219.367,
+       "nav": 34.1875,
+       "balance": 19637.753
+      },
+      {
+       "date": "2024-04-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-05-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 45",
+       "amount": 7499.62,
+       "units": 212.055,
+       "nav": 35.3664,
+       "balance": 19849.808
+      },
+      {
+       "date": "2024-05-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-06-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 46",
+       "amount": 7499.62,
+       "units": 197.311,
+       "nav": 38.0091,
+       "balance": 20047.119
+      },
+      {
+       "date": "2024-06-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-07-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 47",
+       "amount": 7499.62,
+       "units": 194.189,
+       "nav": 38.6202,
+       "balance": 20241.308
+      },
+      {
+       "date": "2024-07-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-08-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 48",
+       "amount": 7499.62,
+       "units": 189.48,
+       "nav": 39.58,
+       "balance": 20430.788
+      },
+      {
+       "date": "2024-08-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-09-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 49",
+       "amount": 7499.62,
+       "units": 182.035,
+       "nav": 41.1987,
+       "balance": 20612.823
+      },
+      {
+       "date": "2024-09-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-10-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 50",
+       "amount": 7499.62,
+       "units": 187.575,
+       "nav": 39.9819,
+       "balance": 20800.398
+      },
+      {
+       "date": "2024-10-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-11-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 51",
+       "amount": 7499.62,
+       "units": 200.841,
+       "nav": 37.341,
+       "balance": 21001.239
+      },
+      {
+       "date": "2024-11-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-12-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 52",
+       "amount": 7499.62,
+       "units": 190.106,
+       "nav": 39.4496,
+       "balance": 21191.345
+      },
+      {
+       "date": "2024-12-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-01-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 53",
+       "amount": 7499.62,
+       "units": 199.78,
+       "nav": 37.5393,
+       "balance": 21391.125
+      },
+      {
+       "date": "2025-01-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-02-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 54",
+       "amount": 7499.62,
+       "units": 227.72,
+       "nav": 32.9335,
+       "balance": 21618.845
+      },
+      {
+       "date": "2025-02-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-03-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 55",
+       "amount": 7499.62,
+       "units": 225.361,
+       "nav": 33.2783,
+       "balance": 21844.206
+      },
+      {
+       "date": "2025-03-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-04-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 56",
+       "amount": 7499.62,
+       "units": 213.273,
+       "nav": 35.1644,
+       "balance": 22057.479
+      },
+      {
+       "date": "2025-04-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-05-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 57",
+       "amount": 7499.62,
+       "units": 205.227,
+       "nav": 36.543,
+       "balance": 22262.706
+      },
+      {
+       "date": "2025-05-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-06-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 58",
+       "amount": 7499.62,
+       "units": 198.531,
+       "nav": 37.7755,
+       "balance": 22461.237
+      },
+      {
+       "date": "2025-06-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-07-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 59",
+       "amount": 7499.62,
+       "units": 187.668,
+       "nav": 39.9621,
+       "balance": 22648.905
+      },
+      {
+       "date": "2025-07-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-08-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 60",
+       "amount": 7499.62,
+       "units": 196.445,
+       "nav": 38.1766,
+       "balance": 22845.35
+      },
+      {
+       "date": "2025-08-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-09-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 61",
+       "amount": 7499.62,
+       "units": 193.128,
+       "nav": 38.8323,
+       "balance": 23038.478
+      },
+      {
+       "date": "2025-09-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-10-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 62",
+       "amount": 7499.62,
+       "units": 195.218,
+       "nav": 38.4167,
+       "balance": 23233.696
+      },
+      {
+       "date": "2025-10-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-11-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 63",
+       "amount": 7499.62,
+       "units": 197.783,
+       "nav": 37.9184,
+       "balance": 23431.479
+      },
+      {
+       "date": "2025-11-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-12-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 64",
+       "amount": 7499.62,
+       "units": 202.222,
+       "nav": 37.086,
+       "balance": 23633.701
+      },
+      {
+       "date": "2025-12-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-01-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 65",
+       "amount": 7499.62,
+       "units": 214.867,
+       "nav": 34.9036,
+       "balance": 23848.568
+      },
+      {
+       "date": "2026-01-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-02-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 66",
+       "amount": 7499.62,
+       "units": 209.842,
+       "nav": 35.7394,
+       "balance": 24058.41
+      },
+      {
+       "date": "2026-02-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-03-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 67",
+       "amount": 7499.62,
+       "units": 226.444,
+       "nav": 33.1191,
+       "balance": 24284.854
+      },
+      {
+       "date": "2026-03-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-04-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 68",
+       "amount": 7499.62,
+       "units": 204.659,
+       "nav": 36.6444,
+       "balance": 24489.513
+      },
+      {
+       "date": "2026-04-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-05-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 69",
+       "amount": 7499.62,
+       "units": 200.989,
+       "nav": 37.3135,
+       "balance": 24690.502
+      },
+      {
+       "date": "2026-05-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-06-22",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 70",
+       "amount": 7499.62,
+       "units": 187.763,
+       "nav": 39.942,
+       "balance": 24878.265
+      },
+      {
+       "date": "2026-06-22",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-07-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 71",
+       "amount": 7499.62,
+       "units": 185.83,
+       "nav": 40.3575,
+       "balance": 25064.095
+      },
+      {
+       "date": "2026-07-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-08-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 72",
+       "amount": 7499.62,
+       "units": 182.416,
+       "nav": 41.1127,
+       "balance": 25246.511
+      },
+      {
+       "date": "2026-08-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-09-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 73",
+       "amount": 7499.62,
+       "units": 182.966,
+       "nav": 40.9892,
+       "balance": 25429.477
+      },
+      {
+       "date": "2026-09-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-10-21",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 74",
+       "amount": 7499.62,
+       "units": 196.391,
+       "nav": 38.1871,
+       "balance": 25625.868
+      },
+      {
+       "date": "2026-10-21",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-11-20",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 75",
+       "amount": 7499.62,
+       "units": 188.029,
+       "nav": 39.8854,
+       "balance": 25813.897
+      },
+      {
+       "date": "2026-11-20",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.38,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOB0002B",
+     "folio": "90102/01",
+     "amc": "Motilal Oswal Mutual Fund",
+     "scheme": "Motilal Oswal Nasdaq 100 Fund of Fund",
+     "isin": "INF247L01718",
+     "amfi": "145552",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 19595.2,
+     "close_calculated": 19595.2,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 63.3294,
+      "value": 1240952.26,
+      "cost": 474980.75
+     },
+     "transactions": [
+      {
+       "date": "2019-01-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 1",
+       "amount": 5000.0,
+       "units": 508.823,
+       "nav": 9.8266,
+       "balance": 508.823
+      },
+      {
+       "date": "2019-02-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 2",
+       "amount": 5000.0,
+       "units": 469.863,
+       "nav": 10.6414,
+       "balance": 978.686
+      },
+      {
+       "date": "2019-03-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 3",
+       "amount": 5000.0,
+       "units": 471.023,
+       "nav": 10.6152,
+       "balance": 1449.709
+      },
+      {
+       "date": "2019-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 4",
+       "amount": 5000.0,
+       "units": 444.757,
+       "nav": 11.2421,
+       "balance": 1894.466
+      },
+      {
+       "date": "2019-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 5",
+       "amount": 5000.0,
+       "units": 452.448,
+       "nav": 11.051,
+       "balance": 2346.914
+      },
+      {
+       "date": "2019-06-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 6",
+       "amount": 5000.0,
+       "units": 448.986,
+       "nav": 11.1362,
+       "balance": 2795.9
+      },
+      {
+       "date": "2019-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 7",
+       "amount": 5000.0,
+       "units": 430.4,
+       "nav": 11.6171,
+       "balance": 3226.3
+      },
+      {
+       "date": "2019-08-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 8",
+       "amount": 5000.0,
+       "units": 436.555,
+       "nav": 11.4533,
+       "balance": 3662.855
+      },
+      {
+       "date": "2019-09-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 9",
+       "amount": 5000.0,
+       "units": 421.439,
+       "nav": 11.8641,
+       "balance": 4084.294
+      },
+      {
+       "date": "2019-10-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 10",
+       "amount": 5000.0,
+       "units": 422.533,
+       "nav": 11.8334,
+       "balance": 4506.827
+      },
+      {
+       "date": "2019-11-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 11",
+       "amount": 5000.0,
+       "units": 399.588,
+       "nav": 12.5129,
+       "balance": 4906.415
+      },
+      {
+       "date": "2019-12-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 12",
+       "amount": 5000.0,
+       "units": 393.165,
+       "nav": 12.7173,
+       "balance": 5299.58
+      },
+      {
+       "date": "2020-01-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 13",
+       "amount": 5000.0,
+       "units": 370.939,
+       "nav": 13.4793,
+       "balance": 5670.519
+      },
+      {
+       "date": "2020-02-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 14",
+       "amount": 5000.0,
+       "units": 343.484,
+       "nav": 14.5567,
+       "balance": 6014.003
+      },
+      {
+       "date": "2020-03-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 15",
+       "amount": 5000.0,
+       "units": 417.484,
+       "nav": 11.9765,
+       "balance": 6431.487
+      },
+      {
+       "date": "2020-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 16",
+       "amount": 5000.0,
+       "units": 361.973,
+       "nav": 13.8132,
+       "balance": 6793.46
+      },
+      {
+       "date": "2020-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 17",
+       "amount": 5000.0,
+       "units": 339.785,
+       "nav": 14.7152,
+       "balance": 7133.245
+      },
+      {
+       "date": "2020-06-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 18",
+       "amount": 5000.0,
+       "units": 324.646,
+       "nav": 15.4014,
+       "balance": 7457.891
+      },
+      {
+       "date": "2020-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 19",
+       "amount": 4999.75,
+       "units": 292.113,
+       "nav": 17.1158,
+       "balance": 7750.004
+      },
+      {
+       "date": "2020-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-08-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 20",
+       "amount": 4999.75,
+       "units": 280.064,
+       "nav": 17.8522,
+       "balance": 8030.068
+      },
+      {
+       "date": "2020-08-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 21",
+       "amount": 4999.75,
+       "units": 284.317,
+       "nav": 17.5851,
+       "balance": 8314.385
+      },
+      {
+       "date": "2020-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-10-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 22",
+       "amount": 4999.75,
+       "units": 272.304,
+       "nav": 18.3609,
+       "balance": 8586.689
+      },
+      {
+       "date": "2020-10-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-11-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 23",
+       "amount": 4999.75,
+       "units": 263.622,
+       "nav": 18.9656,
+       "balance": 8850.311
+      },
+      {
+       "date": "2020-11-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2020-12-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 24",
+       "amount": 4999.75,
+       "units": 255.678,
+       "nav": 19.5549,
+       "balance": 9105.989
+      },
+      {
+       "date": "2020-12-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-01-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 25",
+       "amount": 4999.75,
+       "units": 250.324,
+       "nav": 19.9731,
+       "balance": 9356.313
+      },
+      {
+       "date": "2021-01-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-02-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 26",
+       "amount": 4999.75,
+       "units": 236.027,
+       "nav": 21.183,
+       "balance": 9592.34
+      },
+      {
+       "date": "2021-02-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-03-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 27",
+       "amount": 4999.75,
+       "units": 250.726,
+       "nav": 19.9411,
+       "balance": 9843.066
+      },
+      {
+       "date": "2021-03-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 28",
+       "amount": 4999.75,
+       "units": 226.957,
+       "nav": 22.0295,
+       "balance": 10070.023
+      },
+      {
+       "date": "2021-04-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-05-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 29",
+       "amount": 4999.75,
+       "units": 240.888,
+       "nav": 20.7555,
+       "balance": 10310.911
+      },
+      {
+       "date": "2021-05-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-06-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 30",
+       "amount": 4999.75,
+       "units": 227.967,
+       "nav": 21.9319,
+       "balance": 10538.878
+      },
+      {
+       "date": "2021-06-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 31",
+       "amount": 4999.75,
+       "units": 213.045,
+       "nav": 23.468,
+       "balance": 10751.923
+      },
+      {
+       "date": "2021-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-08-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 32",
+       "amount": 4999.75,
+       "units": 209.66,
+       "nav": 23.8469,
+       "balance": 10961.583
+      },
+      {
+       "date": "2021-08-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 33",
+       "amount": 4999.75,
+       "units": 208.309,
+       "nav": 24.0016,
+       "balance": 11169.892
+      },
+      {
+       "date": "2021-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-10-18",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 34",
+       "amount": 4999.75,
+       "units": 209.781,
+       "nav": 23.8332,
+       "balance": 11379.673
+      },
+      {
+       "date": "2021-10-18",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-11-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 35",
+       "amount": 4999.75,
+       "units": 197.093,
+       "nav": 25.3675,
+       "balance": 11576.766
+      },
+      {
+       "date": "2021-11-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2021-12-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 36",
+       "amount": 4999.75,
+       "units": 196.648,
+       "nav": 25.4249,
+       "balance": 11773.414
+      },
+      {
+       "date": "2021-12-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-01-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 37",
+       "amount": 4999.75,
+       "units": 204.713,
+       "nav": 24.4232,
+       "balance": 11978.127
+      },
+      {
+       "date": "2022-01-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-02-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 38",
+       "amount": 4999.75,
+       "units": 214.872,
+       "nav": 23.2685,
+       "balance": 12192.999
+      },
+      {
+       "date": "2022-02-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-03-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 39",
+       "amount": 4999.75,
+       "units": 234.843,
+       "nav": 21.2898,
+       "balance": 12427.842
+      },
+      {
+       "date": "2022-03-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-04-18",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 40",
+       "amount": 4999.75,
+       "units": 225.98,
+       "nav": 22.1247,
+       "balance": 12653.822
+      },
+      {
+       "date": "2022-04-18",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-05-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 41",
+       "amount": 4999.75,
+       "units": 250.775,
+       "nav": 19.9372,
+       "balance": 12904.597
+      },
+      {
+       "date": "2022-05-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-06-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 42",
+       "amount": 4999.75,
+       "units": 263.673,
+       "nav": 18.9619,
+       "balance": 13168.27
+      },
+      {
+       "date": "2022-06-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 43",
+       "amount": 4999.75,
+       "units": 249.679,
+       "nav": 20.0247,
+       "balance": 13417.949
+      },
+      {
+       "date": "2022-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-08-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 44",
+       "amount": 4999.75,
+       "units": 221.833,
+       "nav": 22.5384,
+       "balance": 13639.782
+      },
+      {
+       "date": "2022-08-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 45",
+       "amount": 4999.75,
+       "units": 250.917,
+       "nav": 19.9259,
+       "balance": 13890.699
+      },
+      {
+       "date": "2022-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-10-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 46",
+       "amount": 4999.75,
+       "units": 262.832,
+       "nav": 19.0226,
+       "balance": 14153.531
+      },
+      {
+       "date": "2022-10-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-11-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 47",
+       "amount": 4999.75,
+       "units": 250.535,
+       "nav": 19.9563,
+       "balance": 14404.066
+      },
+      {
+       "date": "2022-11-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2022-12-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 48",
+       "amount": 4999.75,
+       "units": 254.294,
+       "nav": 19.6613,
+       "balance": 14658.36
+      },
+      {
+       "date": "2022-12-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-01-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 49",
+       "amount": 4999.75,
+       "units": 254.234,
+       "nav": 19.6659,
+       "balance": 14912.594
+      },
+      {
+       "date": "2023-01-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-02-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 50",
+       "amount": 4999.75,
+       "units": 232.292,
+       "nav": 21.5236,
+       "balance": 15144.886
+      },
+      {
+       "date": "2023-02-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-03-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 51",
+       "amount": 4999.75,
+       "units": 237.636,
+       "nav": 21.0395,
+       "balance": 15382.522
+      },
+      {
+       "date": "2023-03-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-04-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 52",
+       "amount": 4999.75,
+       "units": 225.261,
+       "nav": 22.1954,
+       "balance": 15607.783
+      },
+      {
+       "date": "2023-04-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 53",
+       "amount": 4999.75,
+       "units": 219.622,
+       "nav": 22.7653,
+       "balance": 15827.405
+      },
+      {
+       "date": "2023-05-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-06-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 54",
+       "amount": 4999.75,
+       "units": 196.756,
+       "nav": 25.4109,
+       "balance": 16024.161
+      },
+      {
+       "date": "2023-06-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-07-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 55",
+       "amount": 4999.75,
+       "units": 188.613,
+       "nav": 26.508,
+       "balance": 16212.774
+      },
+      {
+       "date": "2023-07-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-08-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 56",
+       "amount": 4999.75,
+       "units": 193.304,
+       "nav": 25.8647,
+       "balance": 16406.078
+      },
+      {
+       "date": "2023-08-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 57",
+       "amount": 4999.75,
+       "units": 187.795,
+       "nav": 26.6234,
+       "balance": 16593.873
+      },
+      {
+       "date": "2023-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-10-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 58",
+       "amount": 4999.75,
+       "units": 192.419,
+       "nav": 25.9837,
+       "balance": 16786.292
+      },
+      {
+       "date": "2023-10-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-11-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 59",
+       "amount": 4999.75,
+       "units": 183.164,
+       "nav": 27.2966,
+       "balance": 16969.456
+      },
+      {
+       "date": "2023-11-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2023-12-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 60",
+       "amount": 4999.75,
+       "units": 174.216,
+       "nav": 28.6986,
+       "balance": 17143.672
+      },
+      {
+       "date": "2023-12-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-01-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 61",
+       "amount": 4999.75,
+       "units": 172.146,
+       "nav": 29.0437,
+       "balance": 17315.818
+      },
+      {
+       "date": "2024-01-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-02-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 62",
+       "amount": 4999.75,
+       "units": 162.96,
+       "nav": 30.6809,
+       "balance": 17478.778
+      },
+      {
+       "date": "2024-02-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-03-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 63",
+       "amount": 4999.75,
+       "units": 161.491,
+       "nav": 30.96,
+       "balance": 17640.269
+      },
+      {
+       "date": "2024-03-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 64",
+       "amount": 4999.75,
+       "units": 158.257,
+       "nav": 31.5926,
+       "balance": 17798.526
+      },
+      {
+       "date": "2024-04-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 65",
+       "amount": 4999.75,
+       "units": 158.133,
+       "nav": 31.6174,
+       "balance": 17956.659
+      },
+      {
+       "date": "2024-05-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-06-18",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 66",
+       "amount": 4999.75,
+       "units": 144.686,
+       "nav": 34.5559,
+       "balance": 18101.345
+      },
+      {
+       "date": "2024-06-18",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-07-10",
+       "type": "REDEMPTION",
+       "description": "Redemption",
+       "amount": -60000.0,
+       "units": -1669.235,
+       "nav": 35.9446,
+       "balance": 16432.11
+      },
+      {
+       "date": "2024-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 67",
+       "amount": 4999.75,
+       "units": 138.822,
+       "nav": 36.0156,
+       "balance": 16570.932
+      },
+      {
+       "date": "2024-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-08-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 68",
+       "amount": 4999.75,
+       "units": 147.067,
+       "nav": 33.9965,
+       "balance": 16717.999
+      },
+      {
+       "date": "2024-08-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-09-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 69",
+       "amount": 4999.75,
+       "units": 147.553,
+       "nav": 33.8844,
+       "balance": 16865.552
+      },
+      {
+       "date": "2024-09-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-10-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 70",
+       "amount": 4999.75,
+       "units": 140.903,
+       "nav": 35.4837,
+       "balance": 17006.455
+      },
+      {
+       "date": "2024-10-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-11-18",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 71",
+       "amount": 4999.75,
+       "units": 138.744,
+       "nav": 36.0357,
+       "balance": 17145.199
+      },
+      {
+       "date": "2024-11-18",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2024-12-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 72",
+       "amount": 4999.75,
+       "units": 113.293,
+       "nav": 44.1313,
+       "balance": 17258.492
+      },
+      {
+       "date": "2024-12-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-01-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 73",
+       "amount": 4999.75,
+       "units": 123.095,
+       "nav": 40.617,
+       "balance": 17381.587
+      },
+      {
+       "date": "2025-01-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-02-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 74",
+       "amount": 4999.75,
+       "units": 114.777,
+       "nav": 43.5606,
+       "balance": 17496.364
+      },
+      {
+       "date": "2025-02-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-03-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 75",
+       "amount": 4999.75,
+       "units": 130.492,
+       "nav": 38.3146,
+       "balance": 17626.856
+      },
+      {
+       "date": "2025-03-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 76",
+       "amount": 4999.75,
+       "units": 140.662,
+       "nav": 35.5443,
+       "balance": 17767.518
+      },
+      {
+       "date": "2025-04-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 77",
+       "amount": 4999.75,
+       "units": 132.186,
+       "nav": 37.8236,
+       "balance": 17899.704
+      },
+      {
+       "date": "2025-05-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-06-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 78",
+       "amount": 4999.75,
+       "units": 130.856,
+       "nav": 38.208,
+       "balance": 18030.56
+      },
+      {
+       "date": "2025-06-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 79",
+       "amount": 4999.75,
+       "units": 122.688,
+       "nav": 40.7519,
+       "balance": 18153.248
+      },
+      {
+       "date": "2025-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-08-18",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 80",
+       "amount": 4999.75,
+       "units": 114.934,
+       "nav": 43.5009,
+       "balance": 18268.182
+      },
+      {
+       "date": "2025-08-18",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 81",
+       "amount": 4999.75,
+       "units": 112.666,
+       "nav": 44.3769,
+       "balance": 18380.848
+      },
+      {
+       "date": "2025-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-10-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 82",
+       "amount": 4999.75,
+       "units": 101.423,
+       "nav": 49.2961,
+       "balance": 18482.271
+      },
+      {
+       "date": "2025-10-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-11-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 83",
+       "amount": 4999.75,
+       "units": 100.361,
+       "nav": 49.8176,
+       "balance": 18582.632
+      },
+      {
+       "date": "2025-11-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2025-12-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 84",
+       "amount": 4999.75,
+       "units": 100.907,
+       "nav": 49.5483,
+       "balance": 18683.539
+      },
+      {
+       "date": "2025-12-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-01-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 85",
+       "amount": 4999.75,
+       "units": 100.504,
+       "nav": 49.7467,
+       "balance": 18784.043
+      },
+      {
+       "date": "2026-01-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-02-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 86",
+       "amount": 4999.75,
+       "units": 101.772,
+       "nav": 49.1268,
+       "balance": 18885.815
+      },
+      {
+       "date": "2026-02-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-03-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 87",
+       "amount": 4999.75,
+       "units": 108.814,
+       "nav": 45.9476,
+       "balance": 18994.629
+      },
+      {
+       "date": "2026-03-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-04-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 88",
+       "amount": 4999.75,
+       "units": 87.731,
+       "nav": 56.9897,
+       "balance": 19082.36
+      },
+      {
+       "date": "2026-04-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-05-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 89",
+       "amount": 4999.75,
+       "units": 71.976,
+       "nav": 69.4641,
+       "balance": 19154.336
+      },
+      {
+       "date": "2026-05-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-06-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 90",
+       "amount": 4999.75,
+       "units": 71.737,
+       "nav": 69.6951,
+       "balance": 19226.073
+      },
+      {
+       "date": "2026-06-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-07-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 91",
+       "amount": 4999.75,
+       "units": 72.217,
+       "nav": 69.2322,
+       "balance": 19298.29
+      },
+      {
+       "date": "2026-07-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-08-17",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 92",
+       "amount": 4999.75,
+       "units": 70.35,
+       "nav": 71.07,
+       "balance": 19368.64
+      },
+      {
+       "date": "2026-08-17",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-09-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 93",
+       "amount": 4999.75,
+       "units": 71.68,
+       "nav": 69.751,
+       "balance": 19440.32
+      },
+      {
+       "date": "2026-09-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-10-15",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 94",
+       "amount": 4999.75,
+       "units": 76.242,
+       "nav": 65.5773,
+       "balance": 19516.562
+      },
+      {
+       "date": "2026-10-15",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      },
+      {
+       "date": "2026-11-16",
+       "type": "PURCHASE_SIP",
+       "description": "Systematic Investment Instalment No - 95",
+       "amount": 4999.75,
+       "units": 78.638,
+       "nav": 63.5793,
+       "balance": 19595.2
+      },
+      {
+       "date": "2026-11-16",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 0.25,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOB0002B",
+     "folio": "90103/01",
+     "amc": "UTI Mutual Fund",
+     "scheme": "UTI Nifty 50 Index Fund - Direct Plan - Growth",
+     "isin": "INF789F01XA0",
+     "amfi": "120716",
+     "asset_type": "EQUITY",
+     "open": 0.0,
+     "close": 3313.41,
+     "close_calculated": 3313.41,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 180.8462,
+      "value": 599217.61,
+      "cost": 200000.0
+     },
+     "transactions": [
+      {
+       "date": "2020-03-24",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 200000.0,
+       "units": 3870.216,
+       "nav": 51.6767,
+       "balance": 3870.216
+      },
+      {
+       "date": "2024-09-25",
+       "type": "REDEMPTION",
+       "description": "Redemption",
+       "amount": -100000.0,
+       "units": -556.806,
+       "nav": 179.5957,
+       "balance": 3313.41
+      },
+      {
+       "date": "2024-09-25",
+       "type": "STT_TAX",
+       "description": "*** STT Paid ***",
+       "amount": 1.0,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    },
+    {
+     "pan": "DEMOB0002B",
+     "folio": "90104/01",
+     "amc": "Bandhan Mutual Fund",
+     "scheme": "BANDHAN LIQUID Fund - Direct Plan - Growth",
+     "isin": "INF194K01I60",
+     "amfi": "118364",
+     "asset_type": "DEBT",
+     "open": 0.0,
+     "close": 58.842,
+     "close_calculated": 58.842,
+     "valuation": {
+      "date": "2026-12-02",
+      "nav": 3475.7564,
+      "value": 204520.46,
+      "cost": 149992.5
+     },
+     "transactions": [
+      {
+       "date": "2022-01-03",
+       "type": "PURCHASE",
+       "description": "Purchase",
+       "amount": 149992.5,
+       "units": 58.842,
+       "nav": 2549.0563,
+       "balance": 58.842
+      },
+      {
+       "date": "2022-01-03",
+       "type": "STAMP_DUTY_TAX",
+       "description": "*** Stamp Duty ***",
+       "amount": 7.5,
+       "units": null,
+       "nav": null,
+       "balance": null
+      }
+     ]
+    }
+   ],
+   "warnings": [],
+   "pans": [
+    "DEMOB0002B"
+   ]
+  }
+ ],
+ "settings": {
+  "pan_alias": {
+   "DEMOA0001A": "Me (sample)",
+   "DEMOB0002B": "Spouse (sample)"
+  },
+  "start_date": "2018-01-01",
+  "benchmark_amfi": "120716",
+  "benchmark_name": "Nifty 50 (UTI Nifty 50 Index Fund - Direct)",
+  "risk_free": 0.065
+ }
+}

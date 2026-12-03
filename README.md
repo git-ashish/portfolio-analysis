@@ -130,13 +130,32 @@ python -m pfa report --start 2017-01-01 --portfolio Me "Me HUF" --benchmark "Nif
 
 `report` prints the key figures and writes a PDF and an Excel file to `reports/`.
 
+## Public demo (Streamlit Community Cloud)
+
+`streamlit_app.py` runs the same app in **demo mode** (`PFA_DEMO=1`):
+
+* Every visitor starts with a made-up two-person portfolio (`demo/sample.json`, built by
+  `tools/make_demo_data.py` from real NAVs).
+* An uploaded CAS is processed in server memory for that browser tab only. It is never written to disk,
+  reloading the tab drops it, and cached results expire within an hour. Portfolio names stay out of the URL. The TRI CSV import is hidden, since it would write to files shared by every visitor.
+* Benchmarks default to index-fund NAVs, because niftyindices.com often blocks cloud servers.
+
+To deploy: push to GitHub, then on [share.streamlit.io](https://share.streamlit.io) choose
+*Create app* → this repo → branch `main` → main file **`streamlit_app.py`**. Never pick `app.py` for a
+public deploy: that is the local mode, where uploads are saved and shared by everyone. Locally,
+`./run.sh` is unchanged; `PFA_DEMO=1 ./run.sh` previews the demo. The sample's values stop at the date it
+was generated; re-run `tools/make_demo_data.py` to bring it up to date.
+
 ## Project layout
 
 ```
 app.py               Streamlit UI (charts are ECharts; the open tab and selections live in the URL)
+streamlit_app.py     public demo entry point (demo mode; see above)
+demo/sample.json     made-up sample portfolio for the demo
 .streamlit/config.toml  theme: light/dark, colour-blind-checked chart palettes
 pfa/cas.py           CAS PDF -> normalised statement
-pfa/store.py         local storage (statements, PDFs, archive), settings, newest-wins merging
+pfa/store.py         local storage (statements, PDFs, archive), settings, newest-wins merging;
+                     SessionStore keeps them in memory per session for the demo
 pfa/nav.py           NAV history (mfapi.in) with cache
 pfa/engine.py        daily units / NAV / value / cash-flow panels
 pfa/metrics.py       TWR, XIRR, monthly table, drawdown, rolling, holdings, reconciliation

@@ -43,6 +43,9 @@ class NavStore:
     def fetch(self, code: str, force: bool = False) -> dict | None:
         """Return the raw mfapi payload {meta, data, fetched_at} for an AMFI scheme code."""
         code = str(code)
+        if not code.isdigit():                 # codes become file names: never accept paths
+            self.errors[code] = "not an AMFI scheme code"
+            return None
         cached = self._load_cache(code)
         fresh = cached and (time.time() - cached.get("fetched_at", 0) < self.max_age)
         if cached and (fresh or self.offline) and not force:
@@ -77,6 +80,8 @@ class NavStore:
 
     def meta(self, code: str | None) -> dict:
         if not code:
+            return {}
+        if not str(code).isdigit():
             return {}
         p = self._load_cache(str(code)) or self.fetch(str(code)) or {}
         return p.get("meta", {})

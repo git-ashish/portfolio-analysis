@@ -1,6 +1,7 @@
 """Portfolio analysis: local Streamlit app for CAMS / KFintech CAS statements.
 
 Run:  ./run.sh   (or: streamlit run app.py)
+Public demo: streamlit_app.py (sets PFA_DEMO=1: sample portfolio, uploads kept in the session only).
 """
 from __future__ import annotations
 
@@ -8,6 +9,7 @@ import hashlib
 import json
 import os
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -27,6 +29,17 @@ from pfa.reports import build_excel, build_pdf, kpis
 
 st.set_page_config(page_title="Portfolio analysis", page_icon=":material/monitoring:", layout="wide")
 
+# Demo mode (public hosting): every visitor gets their own in-memory store seeded with a made-up portfolio;
+# nothing they upload is written to disk. Locally, statements and settings live in data/ as before.
+DEMO = os.environ.get("PFA_DEMO") == "1"
+if DEMO:
+    _demo = json.loads((Path(__file__).resolve().parent / "demo" / "sample.json").read_text())
+    db = store.SessionStore(st.session_state, _demo["statements"], _demo["settings"])
+else:
+    db = store
+# portfolio names can be real names or PANs: keep them out of the URL on a public demo
+URL_BIND = None if DEMO else "query-params"
+
 
 # ------------------------------------------------------------------ helpers
 def pct(v, d=2):
@@ -37,17 +50,18 @@ def chart(option: dict, alt: str, height: int = 380, key: str | None = None):
     st.echarts_chart(option, height=height, alt=alt, key=key)
 
 
-@st.cache_resource(show_spinner="Valuing every holding day by day…")
-def get_panel(stmt_key: str, alias_key: str, offline: bool, _nonce: int):
-    stmts = store.list_statements()
-    merged = store.merge_statements(stmts)
+# Shared by all sessions: the key is a hash of the statement ids (themselves hashes of the PDFs), so an entry
+# only serves sessions holding the same statements. Bounded, so a public demo doesn't keep every visitor's data.
+@st.cache_resource(max_entries=8, ttl=3600 if DEMO else None, show_spinner="Valuing every holding day by day…")
+def get_panel(stmt_key: str, alias_key: str, offline: bool, _nonce: int, _stmts: list):
+    merged = store.merge_statements(_stmts)
     navs = NavStore(offline=offline)
     panel = build_panel(merged, navs, json.loads(alias_key))
     nav_errors = dict(navs.errors)
     return panel, merged, nav_errors
 
 
-@st.cache_resource(max_entries=8, show_spinner="Crunching numbers…")
+@st.cache_resource(max_entries=8, ttl=3600 if DEMO else None, show_spinner="Crunching numbers…")
 def run_analysis(stmt_key, alias_key, offline, nonce, sel, compare, start, end, names, rf, partial, _panel, _merged):
     """Cached per selection, so widget changes inside tabs (filters, rolling period) don't recompute everything.
     The first four arguments tie the entry to the panel it was built from. Treat the result as read-only."""
@@ -101,8 +115,13 @@ def split_blend_equally():
 
 
 # ------------------------------------------------------------------ sidebar: statements
-settings = store.load_settings()
+settings = db.load_settings()
 st.sidebar.title("Portfolio analysis")
+if DEMO:
+    st.sidebar.info("**Demo** with a made-up portfolio. You can upload your own CAS: it is processed in server "
+                    "memory for this browser tab only, never written to disk, and cleared within about an hour. "
+                    "Reloading the tab (switching dark mode does too) drops it.",
+                    icon=":material/science:")
 
 # Light / dark switcher (light by default). Streamlit can't change the theme from Python, but it honours the
 # documented `embed_options=light_theme|dark_theme` URL option, which applies this app's own light / dark
@@ -123,24 +142,25 @@ st.sidebar.html(f"""<script>
 }})();
 </script>""", unsafe_allow_javascript=True)
 
-_stored = store.list_statements()
+_stored = db.list_statements()
 with st.sidebar.expander("① Add / update CAS statements" if _stored else "① Upload CAS statements",
                          expanded=not _stored):
-    st.caption("Detailed CAS PDF from CAMS or KFintech (camsonline.com → Statements → CAS). "
-               "Statements are kept on this computer (`data/`), so you only upload once. "
-               "To update, upload a newer CAS: it replaces older records for the dates it covers, "
-               "and older statements it fully covers are archived.")
+    st.caption("Detailed CAS PDF from CAMS or KFintech (camsonline.com → Statements → CAS). " + (
+        "In this demo, statements are held in memory for this browser tab only and never written to disk. "
+        if DEMO else "Statements are kept on this computer (`data/`), so you only upload once. ") +
+        "To update, upload a newer CAS: it replaces older records for the dates it covers, "
+        "and older statements it fully covers are " + ("dropped." if DEMO else "archived."))
     files = st.file_uploader("CAS PDF(s)", type=["pdf"], accept_multiple_files=True)
     pwd = st.text_input("PDF password (if any)", type="password")
     if st.button("Add statements", disabled=not files, type="primary"):
         for f in files:
             try:
                 stmt = parse_cas(f.getvalue(), pwd, f.name)
-                res = store.add_statement(stmt, f.getvalue())
+                res = db.add_statement(stmt, None if DEMO else f.getvalue())
                 for p in stmt["pans"]:
                     if p not in settings["pan_alias"]:
                         settings["pan_alias"][p] = (stmt["investor_name"] or p).title() if len(stmt["pans"]) == 1 else p
-                store.save_settings(settings)
+                db.save_settings(settings)
                 st.success(f"{f.name}: {'re-imported' if res['duplicate'] else 'added'}, {len(stmt['schemes'])} "
                            f"schemes, {stmt['period_from']} → {stmt['period_to']}")
                 if res["archived"]:
@@ -149,13 +169,15 @@ with st.sidebar.expander("① Add / update CAS statements" if _stored else "① 
                     st.warning(w)
             except CASError as e:
                 st.error(f"{f.name}: {e}")
-        st.cache_resource.clear()
+        if not DEMO:
+            st.cache_resource.clear()
 
-stmts = store.list_statements()
+stmts = db.list_statements()
 if not stmts:
     st.title("Portfolio analysis")
-    st.info("Upload a detailed CAS PDF in the sidebar to get started. Everything stays on this computer "
-            "(saved under the `data/` folder).")
+    st.info("Upload a detailed CAS PDF in the sidebar to get started. " + (
+        "Reload the page to bring back the sample portfolio." if DEMO else
+        "Everything stays on this computer (saved under the `data/` folder)."))
     st.stop()
 
 _upto = max((s["period_to"] or "") for s in stmts)
@@ -165,7 +187,7 @@ with st.sidebar.expander(f"Stored statements ({len(stmts)}) · data up to {_upto
         c1.markdown(f"**{s['source_file']}**  \n{s['investor_name']} · {s['period_from']} → {s['period_to']}  \n"
                     f"PANs: {', '.join(s['pans'])}")
         if c2.button("", icon=":material/delete:", key=f"del{s['id']}", help="Remove this statement"):
-            store.delete_statement(s["id"]); st.cache_resource.clear(); st.rerun()
+            db.delete_statement(s["id"]); st.rerun()
 
 with st.sidebar.expander("Portfolio names"):
     st.caption("Give each PAN a friendly name (used in the selector and reports).")
@@ -176,7 +198,7 @@ with st.sidebar.expander("Portfolio names"):
         if v != settings["pan_alias"].get(p):
             settings["pan_alias"][p] = v; changed = True
     if changed:
-        store.save_settings(settings); st.cache_resource.clear()
+        db.save_settings(settings)
 
 # ------------------------------------------------------------------ build panel
 offline = st.sidebar.toggle("Offline (use cached NAVs only)", value=os.environ.get("PFA_OFFLINE") == "1")
@@ -185,7 +207,7 @@ if "nonce" not in st.session_state:
 stmt_key = hashlib.sha1("".join(sorted(s["id"] for s in stmts)).encode()).hexdigest()
 alias_key = json.dumps(settings["pan_alias"], sort_keys=True)
 try:
-    panel, merged, nav_errors = get_panel(stmt_key, alias_key, offline, st.session_state.nonce)
+    panel, merged, nav_errors = get_panel(stmt_key, alias_key, offline, st.session_state.nonce, stmts)
 except Exception as e:
     st.error(f"Could not build the portfolio: {e}")
     st.stop()
@@ -194,14 +216,14 @@ except Exception as e:
 st.sidebar.markdown("### ② Choose portfolio & period")
 investors = sorted(panel.info["investor"].unique())
 choice = st.sidebar.multiselect("Portfolio(s)", ["All"] + investors, default=["All"], key="portfolios",
-                                bind="query-params",
+                                bind=URL_BIND,
                                 help="Pick one, several, or All. Selected portfolios are combined.")
 sel = investors if (not choice or "All" in choice) else [c for c in choice if c != "All"]
 others = [i for i in investors if i not in sel]
 # keep the comparison choice valid when the main selection changes (an option may have moved across)
 st.session_state["compare_with"] = [c for c in st.session_state.get("compare_with", []) if c in others]
 compare = st.sidebar.multiselect(
-    "Compare with (optional)", others, disabled=not others, key="compare_with", bind="query-params",
+    "Compare with (optional)", others, disabled=not others, key="compare_with", bind=URL_BIND,
     help="Another portfolio, or several combined, analysed over the same period. It appears with the "
          "benchmarks and in a Compare tab." if others else "Every portfolio is already in the selection above.")
 
@@ -212,13 +234,13 @@ start = c1.date_input("From", value=max(date.fromisoformat(settings.get("start_d
                       min_value=first_date, max_value=last_date)
 end = c2.date_input("To", value=last_date, min_value=first_date, max_value=last_date)
 if start.isoformat() != settings.get("start_date"):
-    settings["start_date"] = start.isoformat(); store.save_settings(settings)
+    settings["start_date"] = start.isoformat(); db.save_settings(settings)
 partial = st.sidebar.checkbox("Show current (incomplete) month in tables", value=False)
 
 st.sidebar.markdown("### ③ Benchmarks")
 bsel = st.sidebar.multiselect("Indices", list(BENCHMARKS), default=["Nifty 50"])
 src_label = st.sidebar.radio("Index data", ["Auto (TRI, else index fund)", "TRI only", "Index fund only",
-                                            "Both side by side"], index=0,
+                                            "Both side by side"], index=2 if DEMO else 0,
                              help="TRI = total return index downloaded from niftyindices.com. "
                                   "Index fund = a direct-plan index fund's NAV (≈ TRI minus expenses).")
 custom = st.sidebar.text_input("Any fund by AMFI code (optional)", placeholder="e.g. 122639").strip()
@@ -261,26 +283,29 @@ def with_source(name: str, has_tri: bool) -> list[str]:
 names = [n for b in bsel for n in with_source(b, b in TRI_NAMES)]
 if blend:
     names += with_source(blend, True)
-if custom:
+if custom.isdigit():
     names.append(f"amfi:{custom}")
+elif custom:
+    st.sidebar.warning("An AMFI code is digits only, e.g. 122639.")
 
-with st.sidebar.expander("Import an index TRI CSV (optional)"):
-    st.caption("If the automatic niftyindices.com download fails: download the Total Return Index "
-               "from niftyindices.com → Reports → Historical Data and import it here.")
-    tname = st.selectbox("Index", list(TRI_NAMES))
-    tf = st.file_uploader("CSV", type=["csv"], key="tri")
-    if tf is not None and st.button("Import CSV"):
-        try:
-            s = save_index_csv(tname, tf.getvalue())
-            st.success(f"Imported {len(s)} rows ({s.index[0]:%d-%b-%Y} → {s.index[-1]:%d-%b-%Y})")
-        except Exception as e:
-            st.error(str(e))
+if not DEMO:  # writes to disk shared by every visitor of a public demo
+    with st.sidebar.expander("Import an index TRI CSV (optional)"):
+        st.caption("If the automatic niftyindices.com download fails: download the Total Return Index "
+                   "from niftyindices.com → Reports → Historical Data and import it here.")
+        tname = st.selectbox("Index", list(TRI_NAMES))
+        tf = st.file_uploader("CSV", type=["csv"], key="tri")
+        if tf is not None and st.button("Import CSV"):
+            try:
+                s = save_index_csv(tname, tf.getvalue())
+                st.success(f"Imported {len(s)} rows ({s.index[0]:%d-%b-%Y} → {s.index[-1]:%d-%b-%Y})")
+            except Exception as e:
+                st.error(str(e))
 
 with st.sidebar.expander("Settings"):
     rf = st.number_input("Risk-free rate for Sharpe (% p.a.)", value=float(settings.get("risk_free", 0.065)) * 100,
                          step=0.25) / 100
     if rf != settings.get("risk_free"):
-        settings["risk_free"] = rf; store.save_settings(settings)
+        settings["risk_free"] = rf; db.save_settings(settings)
     if st.button("Refresh NAVs now"):
         from pfa.store import data_dir
         for p in (data_dir() / "nav_cache").glob("*.json"):

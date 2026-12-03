@@ -3,7 +3,7 @@
 # The settings menu keeps the light / dark toggle.
 
 [client]
-toolbarMode = "minimal"   # no Deploy button: this app runs locally
+toolbarMode = "minimal"   # no Deploy button (deploying the demo: see README)
 
 [theme]
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"

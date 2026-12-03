@@ -254,3 +254,20 @@ def test_indian_rupee_formatting():
     assert inr_short(123456789) == "₹12.35 Cr"
     assert inr_short(-250000) == "−₹2.50 L"
     assert inr_unit(5e4) == (1.0, "") and inr_unit(5e5) == (1e5, "L") and inr_unit(5e7) == (1e7, "Cr")
+
+
+def test_session_store_keeps_data_in_memory_per_session(tmp_path, monkeypatch, setup):
+    from pfa import store
+    monkeypatch.setenv("PFA_DATA_DIR", str(tmp_path))
+    _, s1, s2, _ = setup
+    a, b = store.SessionStore({}, seed=[s1]), store.SessionStore({})
+    assert [s["id"] for s in a.list_statements()] == [s1["id"]] and b.list_statements() == []
+    res = b.add_statement(s2, b"%PDF")
+    assert not res["duplicate"] and [s["id"] for s in b.list_statements()] == [s2["id"]]
+    b.list_statements()[0]["schemes"].clear()            # callers get copies
+    assert b.list_statements()[0]["schemes"]
+    sett = b.load_settings(); sett["pan_alias"]["X"] = "Y"; b.save_settings(sett)
+    assert a.load_settings()["pan_alias"] == {} and b.load_settings()["pan_alias"] == {"X": "Y"}
+    b.delete_statement(s2["id"])
+    assert b.list_statements() == [] and len(a.list_statements()) == 1
+    assert not list(tmp_path.rglob("*.json")) and not list(tmp_path.rglob("*.pdf"))
